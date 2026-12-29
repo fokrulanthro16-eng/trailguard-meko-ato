@@ -1,0 +1,30 @@
+{
+  "all_valid": true,
+  "runs": [
+    {
+      "chain_head_sha256": "afeacf507fbb5f2054daee277bddedf34617487ff94ea5fa1523fae0b88f85da",
+      "dataset_sha256": "bafaa9c02e30ed75974f44aeacc907089c68a77475bc5a51ae1344d0876a144a",
+      "finalized_receipt_sha256": "afeacf507fbb5f2054daee277bddedf34617487ff94ea5fa1523fae0b88f85da",
+      "matches_report": true,
+      "message": "ok: 94 receipts verified",
+      "mode": "meko_shared_memory",
+      "receipt_count": 94,
+      "run_id": "meko_shared_memory-bafaa9c02e30",
+      "started_at": "2026-12-29T01:47:08+00:00",
+      "valid": true
+    },
+    {
+      "chain_head_sha256": "62bd46525a8a2dd97df762dd8809427d7fdb4996ebd8234d03b3b95d35e9b13f",
+      "dataset_sha256": "bafaa9c02e30ed75974f44aeacc907089c68a77475bc5a51ae1344d0876a144a",
+      "finalized_receipt_sha256": "62bd46525a8a2dd97df762dd8809427d7fdb4996ebd8234d03b3b95d35e9b13f",
+      "matches_report": true,
+      "message": "ok: 119 receipts verified",
+      "mode": "siloed_baseline",
+      "receipt_count": 119,
+      "run_id": "siloed_baseline-bafaa9c02e30",
+      "started_at": "2026-12-29T01:47:07+00:00",
+      "valid": true
+    }
+  ],
+  "runs_checked": 2
+}

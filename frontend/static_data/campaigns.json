@@ -1,0 +1,2515 @@
+{
+  "campaigns": [
+    {
+      "account_id": "ACC-1103",
+      "beneficiary_id": "CRYPTO_OFFRAMP_882",
+      "campaign_id": "ATO-001",
+      "device_id": "fp_simswap_4410",
+      "event_ids": [
+        "EVT-0068",
+        "EVT-0069",
+        "EVT-0077",
+        "EVT-0086",
+        "EVT-0090"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-6E7B959809D5",
+          "source_campaign_id": "ATO-001"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-13786CDFEC34",
+          "source_campaign_id": "ATO-001"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 2,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": 2,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        }
+      },
+      "ring": "RING_BETA_SIMSWAP",
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-05T10:43:03+00:00",
+      "takeover_amount_usd": 12135.07,
+      "takeover_event_id": "EVT-0090",
+      "takeover_timestamp": "2027-01-05T11:37:45+00:00"
+    },
+    {
+      "account_id": "ACC-1060",
+      "beneficiary_id": "CRYPTO_OFFRAMP_883",
+      "campaign_id": "ATO-002",
+      "device_id": "fp_simswap_4411",
+      "event_ids": [
+        "EVT-0154",
+        "EVT-0159",
+        "EVT-0166",
+        "EVT-0176",
+        "EVT-0190"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-6E7B959809D5",
+          "source_campaign_id": "ATO-001"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-13786CDFEC34",
+          "source_campaign_id": "ATO-001"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        }
+      },
+      "ring": "RING_BETA_SIMSWAP",
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-05T14:17:21+00:00",
+      "takeover_amount_usd": 16319.45,
+      "takeover_event_id": "EVT-0190",
+      "takeover_timestamp": "2027-01-05T15:15:17+00:00"
+    },
+    {
+      "account_id": "ACC-1086",
+      "beneficiary_id": "CRYPTO_OFFRAMP_882",
+      "campaign_id": "ATO-003",
+      "device_id": "fp_simswap_4412",
+      "event_ids": [
+        "EVT-0245",
+        "EVT-0252",
+        "EVT-0258",
+        "EVT-0272",
+        "EVT-0285"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-6E7B959809D5",
+          "source_campaign_id": "ATO-001"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-13786CDFEC34",
+          "source_campaign_id": "ATO-001"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        }
+      },
+      "ring": "RING_BETA_SIMSWAP",
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-05T17:24:26+00:00",
+      "takeover_amount_usd": 18509.37,
+      "takeover_event_id": "EVT-0285",
+      "takeover_timestamp": "2027-01-05T18:22:07+00:00"
+    },
+    {
+      "account_id": "ACC-1068",
+      "beneficiary_id": "NEW_BENE_70018",
+      "campaign_id": "ATO-004",
+      "device_id": "fp_unseen_5100_d70141",
+      "event_ids": [
+        "EVT-0361",
+        "EVT-0368",
+        "EVT-0372",
+        "EVT-0383",
+        "EVT-0389"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-30D2065A4594",
+          "source_campaign_id": "ATO-004"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-3A1275317A3B",
+          "source_campaign_id": "ATO-004"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-05T21:13:01+00:00",
+      "takeover_amount_usd": 23488.45,
+      "takeover_event_id": "EVT-0389",
+      "takeover_timestamp": "2027-01-05T22:09:17+00:00"
+    },
+    {
+      "account_id": "ACC-1072",
+      "beneficiary_id": "NEW_BENE_70066",
+      "campaign_id": "ATO-005",
+      "device_id": "fp_unseen_5101_464c04",
+      "event_ids": [
+        "EVT-0441",
+        "EVT-0443",
+        "EVT-0450",
+        "EVT-0458",
+        "EVT-0465"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-B46181A8B38F",
+          "source_campaign_id": "ATO-005"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-4AC2B9FC1133",
+          "source_campaign_id": "ATO-005"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": 2,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T00:37:42+00:00",
+      "takeover_amount_usd": 21829.25,
+      "takeover_event_id": "EVT-0465",
+      "takeover_timestamp": "2027-01-06T01:29:07+00:00"
+    },
+    {
+      "account_id": "ACC-1077",
+      "beneficiary_id": "NEW_BENE_70095",
+      "campaign_id": "ATO-006",
+      "device_id": "fp_unseen_5102_55fa1a",
+      "event_ids": [
+        "EVT-0533",
+        "EVT-0534",
+        "EVT-0538",
+        "EVT-0546",
+        "EVT-0549"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-600A4B0D3033",
+          "source_campaign_id": "ATO-006"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-073CDB355450",
+          "source_campaign_id": "ATO-006"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T04:03:52+00:00",
+      "takeover_amount_usd": 15786.09,
+      "takeover_event_id": "EVT-0549",
+      "takeover_timestamp": "2027-01-06T04:50:24+00:00"
+    },
+    {
+      "account_id": "ACC-1041",
+      "beneficiary_id": "NEW_BENE_70136",
+      "campaign_id": "ATO-007",
+      "device_id": "fp_unseen_5103_3b33f3",
+      "event_ids": [
+        "EVT-0643",
+        "EVT-0650",
+        "EVT-0652",
+        "EVT-0664",
+        "EVT-0668"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-72658BA23052",
+          "source_campaign_id": "ATO-007"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-553FA81B7EAE",
+          "source_campaign_id": "ATO-007"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T08:09:54+00:00",
+      "takeover_amount_usd": 18090.88,
+      "takeover_event_id": "EVT-0668",
+      "takeover_timestamp": "2027-01-06T09:03:35+00:00"
+    },
+    {
+      "account_id": "ACC-1097",
+      "beneficiary_id": "NEW_BENE_70175",
+      "campaign_id": "ATO-008",
+      "device_id": "fp_unseen_5104_6a34c8",
+      "event_ids": [
+        "EVT-0743",
+        "EVT-0747",
+        "EVT-0753",
+        "EVT-0770",
+        "EVT-0779"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-713C579143B6",
+          "source_campaign_id": "ATO-008"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-E18E48C33696",
+          "source_campaign_id": "ATO-008"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T11:34:21+00:00",
+      "takeover_amount_usd": 21838.82,
+      "takeover_event_id": "EVT-0779",
+      "takeover_timestamp": "2027-01-06T12:31:50+00:00"
+    },
+    {
+      "account_id": "ACC-1115",
+      "beneficiary_id": "MULE_WIRE_9011",
+      "campaign_id": "ATO-009",
+      "device_id": "fp_emu_7710",
+      "event_ids": [
+        "EVT-0831",
+        "EVT-0837",
+        "EVT-0839",
+        "EVT-0851",
+        "EVT-0865"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-D7092767B603",
+          "source_campaign_id": "ATO-009"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-F624E93C7881",
+          "source_campaign_id": "ATO-009"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "RING_ALPHA_PROXY",
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-06T14:57:55+00:00",
+      "takeover_amount_usd": 23246.91,
+      "takeover_event_id": "EVT-0865",
+      "takeover_timestamp": "2027-01-06T15:47:51+00:00"
+    },
+    {
+      "account_id": "ACC-1057",
+      "beneficiary_id": "MULE_WIRE_9012",
+      "campaign_id": "ATO-010",
+      "device_id": "fp_emu_7711",
+      "event_ids": [
+        "EVT-0948",
+        "EVT-0953",
+        "EVT-0962",
+        "EVT-0975",
+        "EVT-0982"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-D7092767B603",
+          "source_campaign_id": "ATO-009"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-F624E93C7881",
+          "source_campaign_id": "ATO-009"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "RING_ALPHA_PROXY",
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-06T18:42:41+00:00",
+      "takeover_amount_usd": 10849.27,
+      "takeover_event_id": "EVT-0982",
+      "takeover_timestamp": "2027-01-06T19:31:25+00:00"
+    },
+    {
+      "account_id": "ACC-1079",
+      "beneficiary_id": "CRYPTO_OFFRAMP_883",
+      "campaign_id": "ATO-011",
+      "device_id": "fp_simswap_4413",
+      "event_ids": [
+        "EVT-1056",
+        "EVT-1063",
+        "EVT-1065",
+        "EVT-1075",
+        "EVT-1080"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-6E7B959809D5",
+          "source_campaign_id": "ATO-001"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-13786CDFEC34",
+          "source_campaign_id": "ATO-001"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        }
+      },
+      "ring": "RING_BETA_SIMSWAP",
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-06T22:45:24+00:00",
+      "takeover_amount_usd": 14296.47,
+      "takeover_event_id": "EVT-1080",
+      "takeover_timestamp": "2027-01-06T23:35:54+00:00"
+    },
+    {
+      "account_id": "ACC-1105",
+      "beneficiary_id": "MULE_WIRE_9011",
+      "campaign_id": "ATO-012",
+      "device_id": "fp_emu_7712",
+      "event_ids": [
+        "EVT-1157",
+        "EVT-1161",
+        "EVT-1166",
+        "EVT-1176",
+        "EVT-1185"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-D7092767B603",
+          "source_campaign_id": "ATO-009"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-F624E93C7881",
+          "source_campaign_id": "ATO-009"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "RING_ALPHA_PROXY",
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-07T02:17:07+00:00",
+      "takeover_amount_usd": 16520.88,
+      "takeover_event_id": "EVT-1185",
+      "takeover_timestamp": "2027-01-07T03:13:19+00:00"
+    },
+    {
+      "account_id": "ACC-1093",
+      "beneficiary_id": "MULE_WIRE_9013",
+      "campaign_id": "ATO-013",
+      "device_id": "fp_emu_7713",
+      "event_ids": [
+        "EVT-1243",
+        "EVT-1248",
+        "EVT-1256",
+        "EVT-1262",
+        "EVT-1267"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-D7092767B603",
+          "source_campaign_id": "ATO-009"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-F624E93C7881",
+          "source_campaign_id": "ATO-009"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "RING_ALPHA_PROXY",
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-07T05:30:15+00:00",
+      "takeover_amount_usd": 17523.71,
+      "takeover_event_id": "EVT-1267",
+      "takeover_timestamp": "2027-01-07T06:18:38+00:00"
+    },
+    {
+      "account_id": "ACC-1065",
+      "beneficiary_id": "NEW_BENE_70208",
+      "campaign_id": "ATO-014",
+      "device_id": "fp_unseen_5105_f15784",
+      "event_ids": [
+        "EVT-1351",
+        "EVT-1358",
+        "EVT-1375",
+        "EVT-1377",
+        "EVT-1383"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-3BA8D3C31854",
+          "source_campaign_id": "ATO-014"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-1950776557B7",
+          "source_campaign_id": "ATO-014"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-07T09:06:43+00:00",
+      "takeover_amount_usd": 11154.26,
+      "takeover_event_id": "EVT-1383",
+      "takeover_timestamp": "2027-01-07T09:59:13+00:00"
+    },
+    {
+      "account_id": "ACC-1055",
+      "beneficiary_id": "NEW_BENE_70257",
+      "campaign_id": "ATO-015",
+      "device_id": "fp_unseen_5106_89c8d2",
+      "event_ids": [
+        "EVT-1466",
+        "EVT-1472",
+        "EVT-1476",
+        "EVT-1484",
+        "EVT-1491"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-A50946BD9777",
+          "source_campaign_id": "ATO-015"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-03C727339003",
+          "source_campaign_id": "ATO-015"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-07T13:07:05+00:00",
+      "takeover_amount_usd": 17592.06,
+      "takeover_event_id": "EVT-1491",
+      "takeover_timestamp": "2027-01-07T13:54:14+00:00"
+    },
+    {
+      "account_id": "ACC-1107",
+      "beneficiary_id": "MULE_WIRE_9012",
+      "campaign_id": "ATO-016",
+      "device_id": "fp_emu_7714",
+      "event_ids": [
+        "EVT-1548",
+        "EVT-1551",
+        "EVT-1556",
+        "EVT-1563",
+        "EVT-1579"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-D7092767B603",
+          "source_campaign_id": "ATO-009"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-F624E93C7881",
+          "source_campaign_id": "ATO-009"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "RING_ALPHA_PROXY",
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-07T16:10:31+00:00",
+      "takeover_amount_usd": 18339.65,
+      "takeover_event_id": "EVT-1579",
+      "takeover_timestamp": "2027-01-07T17:02:50+00:00"
+    },
+    {
+      "account_id": "ACC-1117",
+      "beneficiary_id": "CRYPTO_OFFRAMP_882",
+      "campaign_id": "ATO-017",
+      "device_id": "fp_simswap_4414",
+      "event_ids": [
+        "EVT-1672",
+        "EVT-1677",
+        "EVT-1680",
+        "EVT-1685",
+        "EVT-1697"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-6E7B959809D5",
+          "source_campaign_id": "ATO-001"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-13786CDFEC34",
+          "source_campaign_id": "ATO-001"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        }
+      },
+      "ring": "RING_BETA_SIMSWAP",
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-07T19:59:18+00:00",
+      "takeover_amount_usd": 16032.3,
+      "takeover_event_id": "EVT-1697",
+      "takeover_timestamp": "2027-01-07T20:54:23+00:00"
+    },
+    {
+      "account_id": "ACC-1071",
+      "beneficiary_id": "NEW_BENE_70285",
+      "campaign_id": "ATO-018",
+      "device_id": "fp_unseen_5107_560c95",
+      "event_ids": [
+        "EVT-1761",
+        "EVT-1763",
+        "EVT-1772",
+        "EVT-1780",
+        "EVT-1792"
+      ],
+      "matched_patterns": [
+        {
+          "fields": [
+            "device_prefix"
+          ],
+          "pattern_id": "PAT-BE0B2DF826A7",
+          "source_campaign_id": "ATO-018"
+        },
+        {
+          "fields": [
+            "device_prefix",
+            "beneficiary_prefix"
+          ],
+          "pattern_id": "PAT-C805467D9F30",
+          "source_campaign_id": "ATO-018"
+        }
+      ],
+      "outcomes": {
+        "meko_shared_memory": {
+          "first_block_step": 1,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true
+        },
+        "siloed_baseline": {
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false
+        }
+      },
+      "ring": "STANDALONE",
+      "ring_id": null,
+      "start_timestamp": "2027-01-07T23:52:20+00:00",
+      "takeover_amount_usd": 18051.95,
+      "takeover_event_id": "EVT-1792",
+      "takeover_timestamp": "2027-01-08T00:50:49+00:00"
+    }
+  ],
+  "dataset_sha256": "bafaa9c02e30ed75974f44aeacc907089c68a77475bc5a51ae1344d0876a144a",
+  "graph": {
+    "links": [
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_BETA_SIMSWAP",
+        "target": "campaign:ATO-001"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-001",
+        "target": "account:ACC-1103"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-001",
+        "target": "device:fp_simswap_4410"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-001",
+        "target": "beneficiary:CRYPTO_OFFRAMP_882"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-6E7B959809D5",
+        "target": "campaign:ATO-001"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-13786CDFEC34",
+        "target": "campaign:ATO-001"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_BETA_SIMSWAP",
+        "target": "campaign:ATO-002"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-002",
+        "target": "account:ACC-1060"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-002",
+        "target": "device:fp_simswap_4411"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-002",
+        "target": "beneficiary:CRYPTO_OFFRAMP_883"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-6E7B959809D5",
+        "target": "campaign:ATO-002"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-13786CDFEC34",
+        "target": "campaign:ATO-002"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_BETA_SIMSWAP",
+        "target": "campaign:ATO-003"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-003",
+        "target": "account:ACC-1086"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-003",
+        "target": "device:fp_simswap_4412"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-003",
+        "target": "beneficiary:CRYPTO_OFFRAMP_882"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-6E7B959809D5",
+        "target": "campaign:ATO-003"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-13786CDFEC34",
+        "target": "campaign:ATO-003"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-004"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-004",
+        "target": "account:ACC-1068"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-004",
+        "target": "device:fp_unseen_5100_d70141"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-004",
+        "target": "beneficiary:NEW_BENE_70018"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-30D2065A4594",
+        "target": "campaign:ATO-004"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-3A1275317A3B",
+        "target": "campaign:ATO-004"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-005"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-005",
+        "target": "account:ACC-1072"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-005",
+        "target": "device:fp_unseen_5101_464c04"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-005",
+        "target": "beneficiary:NEW_BENE_70066"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-B46181A8B38F",
+        "target": "campaign:ATO-005"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-4AC2B9FC1133",
+        "target": "campaign:ATO-005"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-006"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-006",
+        "target": "account:ACC-1077"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-006",
+        "target": "device:fp_unseen_5102_55fa1a"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-006",
+        "target": "beneficiary:NEW_BENE_70095"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-600A4B0D3033",
+        "target": "campaign:ATO-006"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-073CDB355450",
+        "target": "campaign:ATO-006"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-007"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-007",
+        "target": "account:ACC-1041"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-007",
+        "target": "device:fp_unseen_5103_3b33f3"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-007",
+        "target": "beneficiary:NEW_BENE_70136"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-72658BA23052",
+        "target": "campaign:ATO-007"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-553FA81B7EAE",
+        "target": "campaign:ATO-007"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-008"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-008",
+        "target": "account:ACC-1097"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-008",
+        "target": "device:fp_unseen_5104_6a34c8"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-008",
+        "target": "beneficiary:NEW_BENE_70175"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-713C579143B6",
+        "target": "campaign:ATO-008"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-E18E48C33696",
+        "target": "campaign:ATO-008"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_ALPHA_PROXY",
+        "target": "campaign:ATO-009"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-009",
+        "target": "account:ACC-1115"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-009",
+        "target": "device:fp_emu_7710"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-009",
+        "target": "beneficiary:MULE_WIRE_9011"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-D7092767B603",
+        "target": "campaign:ATO-009"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-F624E93C7881",
+        "target": "campaign:ATO-009"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_ALPHA_PROXY",
+        "target": "campaign:ATO-010"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-010",
+        "target": "account:ACC-1057"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-010",
+        "target": "device:fp_emu_7711"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-010",
+        "target": "beneficiary:MULE_WIRE_9012"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-D7092767B603",
+        "target": "campaign:ATO-010"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-F624E93C7881",
+        "target": "campaign:ATO-010"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_BETA_SIMSWAP",
+        "target": "campaign:ATO-011"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-011",
+        "target": "account:ACC-1079"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-011",
+        "target": "device:fp_simswap_4413"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-011",
+        "target": "beneficiary:CRYPTO_OFFRAMP_883"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-6E7B959809D5",
+        "target": "campaign:ATO-011"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-13786CDFEC34",
+        "target": "campaign:ATO-011"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_ALPHA_PROXY",
+        "target": "campaign:ATO-012"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-012",
+        "target": "account:ACC-1105"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-012",
+        "target": "device:fp_emu_7712"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-012",
+        "target": "beneficiary:MULE_WIRE_9011"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-D7092767B603",
+        "target": "campaign:ATO-012"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-F624E93C7881",
+        "target": "campaign:ATO-012"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_ALPHA_PROXY",
+        "target": "campaign:ATO-013"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-013",
+        "target": "account:ACC-1093"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-013",
+        "target": "device:fp_emu_7713"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-013",
+        "target": "beneficiary:MULE_WIRE_9013"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-D7092767B603",
+        "target": "campaign:ATO-013"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-F624E93C7881",
+        "target": "campaign:ATO-013"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-014"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-014",
+        "target": "account:ACC-1065"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-014",
+        "target": "device:fp_unseen_5105_f15784"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-014",
+        "target": "beneficiary:NEW_BENE_70208"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-3BA8D3C31854",
+        "target": "campaign:ATO-014"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-1950776557B7",
+        "target": "campaign:ATO-014"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-015"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-015",
+        "target": "account:ACC-1055"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-015",
+        "target": "device:fp_unseen_5106_89c8d2"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-015",
+        "target": "beneficiary:NEW_BENE_70257"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-A50946BD9777",
+        "target": "campaign:ATO-015"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-03C727339003",
+        "target": "campaign:ATO-015"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_ALPHA_PROXY",
+        "target": "campaign:ATO-016"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-016",
+        "target": "account:ACC-1107"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-016",
+        "target": "device:fp_emu_7714"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-016",
+        "target": "beneficiary:MULE_WIRE_9012"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-D7092767B603",
+        "target": "campaign:ATO-016"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-F624E93C7881",
+        "target": "campaign:ATO-016"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:RING_BETA_SIMSWAP",
+        "target": "campaign:ATO-017"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-017",
+        "target": "account:ACC-1117"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-017",
+        "target": "device:fp_simswap_4414"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-017",
+        "target": "beneficiary:CRYPTO_OFFRAMP_882"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-6E7B959809D5",
+        "target": "campaign:ATO-017"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-13786CDFEC34",
+        "target": "campaign:ATO-017"
+      },
+      {
+        "kind": "ring_member",
+        "source": "ring:STANDALONE",
+        "target": "campaign:ATO-018"
+      },
+      {
+        "kind": "uses_account",
+        "source": "campaign:ATO-018",
+        "target": "account:ACC-1071"
+      },
+      {
+        "kind": "uses_device",
+        "source": "campaign:ATO-018",
+        "target": "device:fp_unseen_5107_560c95"
+      },
+      {
+        "kind": "uses_beneficiary",
+        "source": "campaign:ATO-018",
+        "target": "beneficiary:NEW_BENE_70285"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-BE0B2DF826A7",
+        "target": "campaign:ATO-018"
+      },
+      {
+        "kind": "pattern_match",
+        "mode": "meko_shared_memory",
+        "source": "pattern:PAT-C805467D9F30",
+        "target": "campaign:ATO-018"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "account:ACC-1041",
+        "label": "ACC-1041",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1055",
+        "label": "ACC-1055",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1057",
+        "label": "ACC-1057",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1060",
+        "label": "ACC-1060",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1065",
+        "label": "ACC-1065",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1068",
+        "label": "ACC-1068",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1071",
+        "label": "ACC-1071",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1072",
+        "label": "ACC-1072",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1077",
+        "label": "ACC-1077",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1079",
+        "label": "ACC-1079",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1086",
+        "label": "ACC-1086",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1093",
+        "label": "ACC-1093",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1097",
+        "label": "ACC-1097",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1103",
+        "label": "ACC-1103",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1105",
+        "label": "ACC-1105",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1107",
+        "label": "ACC-1107",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1115",
+        "label": "ACC-1115",
+        "type": "account"
+      },
+      {
+        "id": "account:ACC-1117",
+        "label": "ACC-1117",
+        "type": "account"
+      },
+      {
+        "id": "beneficiary:CRYPTO_OFFRAMP_882",
+        "label": "CRYPTO_OFFRAMP_882",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:CRYPTO_OFFRAMP_883",
+        "label": "CRYPTO_OFFRAMP_883",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:MULE_WIRE_9011",
+        "label": "MULE_WIRE_9011",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:MULE_WIRE_9012",
+        "label": "MULE_WIRE_9012",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:MULE_WIRE_9013",
+        "label": "MULE_WIRE_9013",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70018",
+        "label": "NEW_BENE_70018",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70066",
+        "label": "NEW_BENE_70066",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70095",
+        "label": "NEW_BENE_70095",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70136",
+        "label": "NEW_BENE_70136",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70175",
+        "label": "NEW_BENE_70175",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70208",
+        "label": "NEW_BENE_70208",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70257",
+        "label": "NEW_BENE_70257",
+        "type": "beneficiary"
+      },
+      {
+        "id": "beneficiary:NEW_BENE_70285",
+        "label": "NEW_BENE_70285",
+        "type": "beneficiary"
+      },
+      {
+        "id": "campaign:ATO-001",
+        "label": "ATO-001",
+        "ring": "RING_BETA_SIMSWAP",
+        "takeover_amount_usd": 12135.07,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-002",
+        "label": "ATO-002",
+        "ring": "RING_BETA_SIMSWAP",
+        "takeover_amount_usd": 16319.45,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-003",
+        "label": "ATO-003",
+        "ring": "RING_BETA_SIMSWAP",
+        "takeover_amount_usd": 18509.37,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-004",
+        "label": "ATO-004",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 23488.45,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-005",
+        "label": "ATO-005",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 21829.25,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-006",
+        "label": "ATO-006",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 15786.09,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-007",
+        "label": "ATO-007",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 18090.88,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-008",
+        "label": "ATO-008",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 21838.82,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-009",
+        "label": "ATO-009",
+        "ring": "RING_ALPHA_PROXY",
+        "takeover_amount_usd": 23246.91,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-010",
+        "label": "ATO-010",
+        "ring": "RING_ALPHA_PROXY",
+        "takeover_amount_usd": 10849.27,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-011",
+        "label": "ATO-011",
+        "ring": "RING_BETA_SIMSWAP",
+        "takeover_amount_usd": 14296.47,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-012",
+        "label": "ATO-012",
+        "ring": "RING_ALPHA_PROXY",
+        "takeover_amount_usd": 16520.88,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-013",
+        "label": "ATO-013",
+        "ring": "RING_ALPHA_PROXY",
+        "takeover_amount_usd": 17523.71,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-014",
+        "label": "ATO-014",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 11154.26,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-015",
+        "label": "ATO-015",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 17592.06,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-016",
+        "label": "ATO-016",
+        "ring": "RING_ALPHA_PROXY",
+        "takeover_amount_usd": 18339.65,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-017",
+        "label": "ATO-017",
+        "ring": "RING_BETA_SIMSWAP",
+        "takeover_amount_usd": 16032.3,
+        "type": "campaign"
+      },
+      {
+        "id": "campaign:ATO-018",
+        "label": "ATO-018",
+        "ring": "STANDALONE",
+        "takeover_amount_usd": 18051.95,
+        "type": "campaign"
+      },
+      {
+        "id": "device:fp_emu_7710",
+        "label": "fp_emu_7710",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_emu_7711",
+        "label": "fp_emu_7711",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_emu_7712",
+        "label": "fp_emu_7712",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_emu_7713",
+        "label": "fp_emu_7713",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_emu_7714",
+        "label": "fp_emu_7714",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_simswap_4410",
+        "label": "fp_simswap_4410",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_simswap_4411",
+        "label": "fp_simswap_4411",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_simswap_4412",
+        "label": "fp_simswap_4412",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_simswap_4413",
+        "label": "fp_simswap_4413",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_simswap_4414",
+        "label": "fp_simswap_4414",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5100_d70141",
+        "label": "fp_unseen_5100_d70141",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5101_464c04",
+        "label": "fp_unseen_5101_464c04",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5102_55fa1a",
+        "label": "fp_unseen_5102_55fa1a",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5103_3b33f3",
+        "label": "fp_unseen_5103_3b33f3",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5104_6a34c8",
+        "label": "fp_unseen_5104_6a34c8",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5105_f15784",
+        "label": "fp_unseen_5105_f15784",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5106_89c8d2",
+        "label": "fp_unseen_5106_89c8d2",
+        "type": "device"
+      },
+      {
+        "id": "device:fp_unseen_5107_560c95",
+        "label": "fp_unseen_5107_560c95",
+        "type": "device"
+      },
+      {
+        "asn": "AS8048",
+        "id": "pattern:PAT-03C727339003",
+        "label": "fp_unseen_5106_89c8d2 + NEW_BENE_7025",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-07T13:48:08+00:00",
+        "source_campaign_id": "ATO-015",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS9299",
+        "id": "pattern:PAT-073CDB355450",
+        "label": "fp_unseen_5102_55fa1a + NEW_BENE_7009",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T04:45:15+00:00",
+        "source_campaign_id": "ATO-006",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS9009",
+        "id": "pattern:PAT-13786CDFEC34",
+        "label": "fp_simswap_44 + CRYPTO_OFFRAMP_88",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-05T11:20:40+00:00",
+        "source_campaign_id": "ATO-001",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS28573",
+        "id": "pattern:PAT-1950776557B7",
+        "label": "fp_unseen_5105_f15784 + NEW_BENE_7020",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-07T09:47:01+00:00",
+        "source_campaign_id": "ATO-014",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS15895",
+        "id": "pattern:PAT-30D2065A4594",
+        "label": "fp_unseen_5100_d70141",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-05T21:29:37+00:00",
+        "source_campaign_id": "ATO-004",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS15895",
+        "id": "pattern:PAT-3A1275317A3B",
+        "label": "fp_unseen_5100_d70141 + NEW_BENE_7001",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-05T21:47:30+00:00",
+        "source_campaign_id": "ATO-004",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS28573",
+        "id": "pattern:PAT-3BA8D3C31854",
+        "label": "fp_unseen_5105_f15784",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-07T09:34:43+00:00",
+        "source_campaign_id": "ATO-014",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS15895",
+        "id": "pattern:PAT-4AC2B9FC1133",
+        "label": "fp_unseen_5101_464c04 + NEW_BENE_7006",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T01:19:40+00:00",
+        "source_campaign_id": "ATO-005",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS17974",
+        "id": "pattern:PAT-553FA81B7EAE",
+        "label": "fp_unseen_5103_3b33f3 + NEW_BENE_7013",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T08:43:40+00:00",
+        "source_campaign_id": "ATO-007",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS9299",
+        "id": "pattern:PAT-600A4B0D3033",
+        "label": "fp_unseen_5102_55fa1a",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T04:27:19+00:00",
+        "source_campaign_id": "ATO-006",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS9009",
+        "id": "pattern:PAT-6E7B959809D5",
+        "label": "fp_simswap_44",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-05T10:49:42+00:00",
+        "source_campaign_id": "ATO-001",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS45899",
+        "id": "pattern:PAT-713C579143B6",
+        "label": "fp_unseen_5104_6a34c8",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T11:50:38+00:00",
+        "source_campaign_id": "ATO-008",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS17974",
+        "id": "pattern:PAT-72658BA23052",
+        "label": "fp_unseen_5103_3b33f3",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T08:27:21+00:00",
+        "source_campaign_id": "ATO-007",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS8048",
+        "id": "pattern:PAT-A50946BD9777",
+        "label": "fp_unseen_5106_89c8d2",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-07T13:31:45+00:00",
+        "source_campaign_id": "ATO-015",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS15895",
+        "id": "pattern:PAT-B46181A8B38F",
+        "label": "fp_unseen_5101_464c04",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T00:42:41+00:00",
+        "source_campaign_id": "ATO-005",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS8048",
+        "id": "pattern:PAT-BE0B2DF826A7",
+        "label": "fp_unseen_5107_560c95",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-07T23:56:34+00:00",
+        "source_campaign_id": "ATO-018",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS8048",
+        "id": "pattern:PAT-C805467D9F30",
+        "label": "fp_unseen_5107_560c95 + NEW_BENE_7028",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-08T00:28:04+00:00",
+        "source_campaign_id": "ATO-018",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS36924",
+        "id": "pattern:PAT-D7092767B603",
+        "label": "fp_emu_77",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T15:18:46+00:00",
+        "source_campaign_id": "ATO-009",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS45899",
+        "id": "pattern:PAT-E18E48C33696",
+        "label": "fp_unseen_5104_6a34c8 + NEW_BENE_7017",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T12:12:36+00:00",
+        "source_campaign_id": "ATO-008",
+        "type": "pattern"
+      },
+      {
+        "asn": "AS36924",
+        "id": "pattern:PAT-F624E93C7881",
+        "label": "fp_emu_77 + MULE_WIRE_901",
+        "mode": "meko_shared_memory",
+        "promoted_at": "2027-01-06T15:33:16+00:00",
+        "source_campaign_id": "ATO-009",
+        "type": "pattern"
+      },
+      {
+        "id": "ring:RING_ALPHA_PROXY",
+        "label": "RING_ALPHA_PROXY",
+        "type": "ring"
+      },
+      {
+        "id": "ring:RING_BETA_SIMSWAP",
+        "label": "RING_BETA_SIMSWAP",
+        "type": "ring"
+      },
+      {
+        "id": "ring:STANDALONE",
+        "label": "STANDALONE",
+        "type": "ring"
+      }
+    ]
+  },
+  "promoted_patterns": [
+    {
+      "asn": "AS9009",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_simswap_44",
+      "pattern_id": "PAT-6E7B959809D5",
+      "pattern_sha256": "e30823496639fa78e241117be87b09399a4c2f52722fc9e52efe7f6c4b7f1ede",
+      "promoted_at": "2027-01-05T10:49:42+00:00",
+      "ring_hint": "fp_simswap@AS9009",
+      "source_campaign_id": "ATO-001"
+    },
+    {
+      "asn": "AS9009",
+      "beneficiary_prefix": "CRYPTO_OFFRAMP_88",
+      "device_prefix": "fp_simswap_44",
+      "pattern_id": "PAT-13786CDFEC34",
+      "pattern_sha256": "98fcfb518f9f37c646f9bb6dcdb40e3f382f2348a8bec0cb58db91ea8528ef92",
+      "promoted_at": "2027-01-05T11:20:40+00:00",
+      "ring_hint": "fp_simswap@AS9009",
+      "source_campaign_id": "ATO-001"
+    },
+    {
+      "asn": "AS15895",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5100_d70141",
+      "pattern_id": "PAT-30D2065A4594",
+      "pattern_sha256": "8f5c80a350673d58fa4e7a6cc398ad1ef0ee73ce114d19432e1c5fd3d57ecb46",
+      "promoted_at": "2027-01-05T21:29:37+00:00",
+      "ring_hint": "fp_unseen@AS15895",
+      "source_campaign_id": "ATO-004"
+    },
+    {
+      "asn": "AS15895",
+      "beneficiary_prefix": "NEW_BENE_7001",
+      "device_prefix": "fp_unseen_5100_d70141",
+      "pattern_id": "PAT-3A1275317A3B",
+      "pattern_sha256": "cc43e2c7355dafbd502ee2ec6a47bdd3f6c32c879b7bbd132f7ad27ee3bcee66",
+      "promoted_at": "2027-01-05T21:47:30+00:00",
+      "ring_hint": "fp_unseen@AS15895",
+      "source_campaign_id": "ATO-004"
+    },
+    {
+      "asn": "AS15895",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5101_464c04",
+      "pattern_id": "PAT-B46181A8B38F",
+      "pattern_sha256": "2b3d94c32f577029e0ed74d339852e35baf5a2b6e1e0e8645fc125c12fce5500",
+      "promoted_at": "2027-01-06T00:42:41+00:00",
+      "ring_hint": "fp_unseen@AS15895",
+      "source_campaign_id": "ATO-005"
+    },
+    {
+      "asn": "AS15895",
+      "beneficiary_prefix": "NEW_BENE_7006",
+      "device_prefix": "fp_unseen_5101_464c04",
+      "pattern_id": "PAT-4AC2B9FC1133",
+      "pattern_sha256": "3669fb6f55106cb911e810ae65f80fdbcecc94c656c168c002e7ece39769d780",
+      "promoted_at": "2027-01-06T01:19:40+00:00",
+      "ring_hint": "fp_unseen@AS15895",
+      "source_campaign_id": "ATO-005"
+    },
+    {
+      "asn": "AS9299",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5102_55fa1a",
+      "pattern_id": "PAT-600A4B0D3033",
+      "pattern_sha256": "9d759bbe40c2fea30631a457b4d49b20e12264d6d6d52c0cabf92ad6d1229fcd",
+      "promoted_at": "2027-01-06T04:27:19+00:00",
+      "ring_hint": "fp_unseen@AS9299",
+      "source_campaign_id": "ATO-006"
+    },
+    {
+      "asn": "AS9299",
+      "beneficiary_prefix": "NEW_BENE_7009",
+      "device_prefix": "fp_unseen_5102_55fa1a",
+      "pattern_id": "PAT-073CDB355450",
+      "pattern_sha256": "3de12163a8167616c05069cd98d00cd8945f231426ea05f11bdbbdd77a935297",
+      "promoted_at": "2027-01-06T04:45:15+00:00",
+      "ring_hint": "fp_unseen@AS9299",
+      "source_campaign_id": "ATO-006"
+    },
+    {
+      "asn": "AS17974",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5103_3b33f3",
+      "pattern_id": "PAT-72658BA23052",
+      "pattern_sha256": "898f900a9355a8cc0400dddfa6e446ea6db4bb3086959278f9a9aa14b61cc1dc",
+      "promoted_at": "2027-01-06T08:27:21+00:00",
+      "ring_hint": "fp_unseen@AS17974",
+      "source_campaign_id": "ATO-007"
+    },
+    {
+      "asn": "AS17974",
+      "beneficiary_prefix": "NEW_BENE_7013",
+      "device_prefix": "fp_unseen_5103_3b33f3",
+      "pattern_id": "PAT-553FA81B7EAE",
+      "pattern_sha256": "159076520b97ef2d95b2a6a361df5c2f125d44bd3a7fc95adfd9761717b3a8ae",
+      "promoted_at": "2027-01-06T08:43:40+00:00",
+      "ring_hint": "fp_unseen@AS17974",
+      "source_campaign_id": "ATO-007"
+    },
+    {
+      "asn": "AS45899",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5104_6a34c8",
+      "pattern_id": "PAT-713C579143B6",
+      "pattern_sha256": "774d1b38c52e50f7861a43ec9219f08cbc575779b04ce4e5fc7d60de9012e398",
+      "promoted_at": "2027-01-06T11:50:38+00:00",
+      "ring_hint": "fp_unseen@AS45899",
+      "source_campaign_id": "ATO-008"
+    },
+    {
+      "asn": "AS45899",
+      "beneficiary_prefix": "NEW_BENE_7017",
+      "device_prefix": "fp_unseen_5104_6a34c8",
+      "pattern_id": "PAT-E18E48C33696",
+      "pattern_sha256": "3fe8637b080e179d109a12eb82a6763d206d6baf2b7c8e5eee903cf56746761f",
+      "promoted_at": "2027-01-06T12:12:36+00:00",
+      "ring_hint": "fp_unseen@AS45899",
+      "source_campaign_id": "ATO-008"
+    },
+    {
+      "asn": "AS36924",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_emu_77",
+      "pattern_id": "PAT-D7092767B603",
+      "pattern_sha256": "1c72ee5691074fd123ca3a8ba85e2eba33722bb9c7b518630a353979e953a436",
+      "promoted_at": "2027-01-06T15:18:46+00:00",
+      "ring_hint": "fp_emu@AS36924",
+      "source_campaign_id": "ATO-009"
+    },
+    {
+      "asn": "AS36924",
+      "beneficiary_prefix": "MULE_WIRE_901",
+      "device_prefix": "fp_emu_77",
+      "pattern_id": "PAT-F624E93C7881",
+      "pattern_sha256": "039fb0e37d43e10fb4694ea209787b0a05622c2597a103470499e6bb66cf2fbc",
+      "promoted_at": "2027-01-06T15:33:16+00:00",
+      "ring_hint": "fp_emu@AS36924",
+      "source_campaign_id": "ATO-009"
+    },
+    {
+      "asn": "AS28573",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5105_f15784",
+      "pattern_id": "PAT-3BA8D3C31854",
+      "pattern_sha256": "3df4f76e2c3f2c2a5bf17c14b90a8c8d33242c8d04110d1cbc1061d6b7eccabd",
+      "promoted_at": "2027-01-07T09:34:43+00:00",
+      "ring_hint": "fp_unseen@AS28573",
+      "source_campaign_id": "ATO-014"
+    },
+    {
+      "asn": "AS28573",
+      "beneficiary_prefix": "NEW_BENE_7020",
+      "device_prefix": "fp_unseen_5105_f15784",
+      "pattern_id": "PAT-1950776557B7",
+      "pattern_sha256": "87d7989c8c5deb507e7d3709f02a51057d709f07ebfc7e41cf260a6522b60d03",
+      "promoted_at": "2027-01-07T09:47:01+00:00",
+      "ring_hint": "fp_unseen@AS28573",
+      "source_campaign_id": "ATO-014"
+    },
+    {
+      "asn": "AS8048",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5106_89c8d2",
+      "pattern_id": "PAT-A50946BD9777",
+      "pattern_sha256": "691cb4773af3e434a5c777e45520cfe2cde456bdfd0594213bc4266a4053786f",
+      "promoted_at": "2027-01-07T13:31:45+00:00",
+      "ring_hint": "fp_unseen@AS8048",
+      "source_campaign_id": "ATO-015"
+    },
+    {
+      "asn": "AS8048",
+      "beneficiary_prefix": "NEW_BENE_7025",
+      "device_prefix": "fp_unseen_5106_89c8d2",
+      "pattern_id": "PAT-03C727339003",
+      "pattern_sha256": "88c1cf6bc7d611e20803c95e7a3264c36693b3c200fdc0b261436cbb24ca1c0d",
+      "promoted_at": "2027-01-07T13:48:08+00:00",
+      "ring_hint": "fp_unseen@AS8048",
+      "source_campaign_id": "ATO-015"
+    },
+    {
+      "asn": "AS8048",
+      "beneficiary_prefix": null,
+      "device_prefix": "fp_unseen_5107_560c95",
+      "pattern_id": "PAT-BE0B2DF826A7",
+      "pattern_sha256": "8604613c5d53409c6a6e2b5deb48101cf17cbfa07412e7cb34a0608cc1057871",
+      "promoted_at": "2027-01-07T23:56:34+00:00",
+      "ring_hint": "fp_unseen@AS8048",
+      "source_campaign_id": "ATO-018"
+    },
+    {
+      "asn": "AS8048",
+      "beneficiary_prefix": "NEW_BENE_7028",
+      "device_prefix": "fp_unseen_5107_560c95",
+      "pattern_id": "PAT-C805467D9F30",
+      "pattern_sha256": "e92763b81459684791c3294ae0e196ce5bf0bd0c34561c50eaa93c498b948272",
+      "promoted_at": "2027-01-08T00:28:04+00:00",
+      "ring_hint": "fp_unseen@AS8048",
+      "source_campaign_id": "ATO-018"
+    }
+  ],
+  "report_available": true,
+  "ring_counts": {
+    "RING_ALPHA_PROXY": 5,
+    "RING_BETA_SIMSWAP": 5,
+    "STANDALONE": 8
+  },
+  "selected_mode": null,
+  "total": 18
+}

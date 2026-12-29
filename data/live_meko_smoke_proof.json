@@ -1,0 +1,63 @@
+{
+  "artifact": "trailguard_live_meko_smoke_proof",
+  "contains_credentials": false,
+  "datapacks": {
+    "ato-confirmed-patterns": "ee2204cb-ff29-4327-afd0-e10a91e5d405",
+    "ato-raw-signals": "f4e2c450-84c1-49aa-a636-5a0f814c2b4a",
+    "resolved_via": "env"
+  },
+  "endpoints": {
+    "api_base": "https://api.mekodata.ai/api/v1",
+    "mcp_url": "https://mcp.mekodata.ai/mcp"
+  },
+  "env_dry_run": true,
+  "env_file_unchanged": true,
+  "hard_cap": 12,
+  "live_api_calls_used": 8,
+  "max_calls": 10,
+  "mode": "live",
+  "overall_status": "fail",
+  "planned_calls": 6,
+  "proof_sha256": "37ef9c8a86f32a874c778abf79184c1f62d1940f17e87981b2273b1550b95151",
+  "smoke_run_id": "0cac7f61",
+  "steps": [
+    {
+      "calls_used": 2,
+      "detail": "wrote SMOKE-0cac7f61-1 (login)",
+      "latency_ms": 2352.35,
+      "status": "ok",
+      "step": "write_raw_signal_login"
+    },
+    {
+      "calls_used": 1,
+      "detail": "wrote SMOKE-0cac7f61-2 (device)",
+      "latency_ms": 1128.76,
+      "status": "ok",
+      "step": "write_raw_signal_device"
+    },
+    {
+      "calls_used": 2,
+      "detail": "read back 0/2 synthetic signals (0 rows)",
+      "latency_ms": 24792.62,
+      "status": "not_found",
+      "step": "query_raw_signals"
+    },
+    {
+      "calls_used": 1,
+      "detail": "promoted PAT-SMOKE-0CAC7F61 (sha256 3efdfee35a70d646...)",
+      "latency_ms": 1110.85,
+      "status": "ok",
+      "step": "promote_confirmed_pattern"
+    },
+    {
+      "calls_used": 2,
+      "detail": "read back 0/1 promoted pattern (0 rows)",
+      "latency_ms": 24822.71,
+      "status": "not_found",
+      "step": "query_confirmed_patterns"
+    }
+  ],
+  "timestamp_utc": "2026-12-29T13:17:17+00:00",
+  "total_latency_ms": 54207.29,
+  "version": 1
+}

@@ -1,0 +1,344 @@
+{
+  "attack_campaigns": 18,
+  "attack_events": 90,
+  "base_timestamp": "2027-01-05T08:00:00+00:00",
+  "benign_background_events": 1850,
+  "campaigns": [
+    {
+      "account_id": "ACC-1103",
+      "beneficiary_id": "CRYPTO_OFFRAMP_882",
+      "campaign_id": "ATO-001",
+      "device_id": "fp_simswap_4410",
+      "event_ids": [
+        "EVT-0068",
+        "EVT-0069",
+        "EVT-0077",
+        "EVT-0086",
+        "EVT-0090"
+      ],
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-05T10:43:03+00:00",
+      "takeover_amount_usd": 12135.07,
+      "takeover_event_id": "EVT-0090",
+      "takeover_timestamp": "2027-01-05T11:37:45+00:00"
+    },
+    {
+      "account_id": "ACC-1060",
+      "beneficiary_id": "CRYPTO_OFFRAMP_883",
+      "campaign_id": "ATO-002",
+      "device_id": "fp_simswap_4411",
+      "event_ids": [
+        "EVT-0154",
+        "EVT-0159",
+        "EVT-0166",
+        "EVT-0176",
+        "EVT-0190"
+      ],
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-05T14:17:21+00:00",
+      "takeover_amount_usd": 16319.45,
+      "takeover_event_id": "EVT-0190",
+      "takeover_timestamp": "2027-01-05T15:15:17+00:00"
+    },
+    {
+      "account_id": "ACC-1086",
+      "beneficiary_id": "CRYPTO_OFFRAMP_882",
+      "campaign_id": "ATO-003",
+      "device_id": "fp_simswap_4412",
+      "event_ids": [
+        "EVT-0245",
+        "EVT-0252",
+        "EVT-0258",
+        "EVT-0272",
+        "EVT-0285"
+      ],
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-05T17:24:26+00:00",
+      "takeover_amount_usd": 18509.37,
+      "takeover_event_id": "EVT-0285",
+      "takeover_timestamp": "2027-01-05T18:22:07+00:00"
+    },
+    {
+      "account_id": "ACC-1068",
+      "beneficiary_id": "NEW_BENE_70018",
+      "campaign_id": "ATO-004",
+      "device_id": "fp_unseen_5100_d70141",
+      "event_ids": [
+        "EVT-0361",
+        "EVT-0368",
+        "EVT-0372",
+        "EVT-0383",
+        "EVT-0389"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-05T21:13:01+00:00",
+      "takeover_amount_usd": 23488.45,
+      "takeover_event_id": "EVT-0389",
+      "takeover_timestamp": "2027-01-05T22:09:17+00:00"
+    },
+    {
+      "account_id": "ACC-1072",
+      "beneficiary_id": "NEW_BENE_70066",
+      "campaign_id": "ATO-005",
+      "device_id": "fp_unseen_5101_464c04",
+      "event_ids": [
+        "EVT-0441",
+        "EVT-0443",
+        "EVT-0450",
+        "EVT-0458",
+        "EVT-0465"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T00:37:42+00:00",
+      "takeover_amount_usd": 21829.25,
+      "takeover_event_id": "EVT-0465",
+      "takeover_timestamp": "2027-01-06T01:29:07+00:00"
+    },
+    {
+      "account_id": "ACC-1077",
+      "beneficiary_id": "NEW_BENE_70095",
+      "campaign_id": "ATO-006",
+      "device_id": "fp_unseen_5102_55fa1a",
+      "event_ids": [
+        "EVT-0533",
+        "EVT-0534",
+        "EVT-0538",
+        "EVT-0546",
+        "EVT-0549"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T04:03:52+00:00",
+      "takeover_amount_usd": 15786.09,
+      "takeover_event_id": "EVT-0549",
+      "takeover_timestamp": "2027-01-06T04:50:24+00:00"
+    },
+    {
+      "account_id": "ACC-1041",
+      "beneficiary_id": "NEW_BENE_70136",
+      "campaign_id": "ATO-007",
+      "device_id": "fp_unseen_5103_3b33f3",
+      "event_ids": [
+        "EVT-0643",
+        "EVT-0650",
+        "EVT-0652",
+        "EVT-0664",
+        "EVT-0668"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T08:09:54+00:00",
+      "takeover_amount_usd": 18090.88,
+      "takeover_event_id": "EVT-0668",
+      "takeover_timestamp": "2027-01-06T09:03:35+00:00"
+    },
+    {
+      "account_id": "ACC-1097",
+      "beneficiary_id": "NEW_BENE_70175",
+      "campaign_id": "ATO-008",
+      "device_id": "fp_unseen_5104_6a34c8",
+      "event_ids": [
+        "EVT-0743",
+        "EVT-0747",
+        "EVT-0753",
+        "EVT-0770",
+        "EVT-0779"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-06T11:34:21+00:00",
+      "takeover_amount_usd": 21838.82,
+      "takeover_event_id": "EVT-0779",
+      "takeover_timestamp": "2027-01-06T12:31:50+00:00"
+    },
+    {
+      "account_id": "ACC-1115",
+      "beneficiary_id": "MULE_WIRE_9011",
+      "campaign_id": "ATO-009",
+      "device_id": "fp_emu_7710",
+      "event_ids": [
+        "EVT-0831",
+        "EVT-0837",
+        "EVT-0839",
+        "EVT-0851",
+        "EVT-0865"
+      ],
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-06T14:57:55+00:00",
+      "takeover_amount_usd": 23246.91,
+      "takeover_event_id": "EVT-0865",
+      "takeover_timestamp": "2027-01-06T15:47:51+00:00"
+    },
+    {
+      "account_id": "ACC-1057",
+      "beneficiary_id": "MULE_WIRE_9012",
+      "campaign_id": "ATO-010",
+      "device_id": "fp_emu_7711",
+      "event_ids": [
+        "EVT-0948",
+        "EVT-0953",
+        "EVT-0962",
+        "EVT-0975",
+        "EVT-0982"
+      ],
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-06T18:42:41+00:00",
+      "takeover_amount_usd": 10849.27,
+      "takeover_event_id": "EVT-0982",
+      "takeover_timestamp": "2027-01-06T19:31:25+00:00"
+    },
+    {
+      "account_id": "ACC-1079",
+      "beneficiary_id": "CRYPTO_OFFRAMP_883",
+      "campaign_id": "ATO-011",
+      "device_id": "fp_simswap_4413",
+      "event_ids": [
+        "EVT-1056",
+        "EVT-1063",
+        "EVT-1065",
+        "EVT-1075",
+        "EVT-1080"
+      ],
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-06T22:45:24+00:00",
+      "takeover_amount_usd": 14296.47,
+      "takeover_event_id": "EVT-1080",
+      "takeover_timestamp": "2027-01-06T23:35:54+00:00"
+    },
+    {
+      "account_id": "ACC-1105",
+      "beneficiary_id": "MULE_WIRE_9011",
+      "campaign_id": "ATO-012",
+      "device_id": "fp_emu_7712",
+      "event_ids": [
+        "EVT-1157",
+        "EVT-1161",
+        "EVT-1166",
+        "EVT-1176",
+        "EVT-1185"
+      ],
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-07T02:17:07+00:00",
+      "takeover_amount_usd": 16520.88,
+      "takeover_event_id": "EVT-1185",
+      "takeover_timestamp": "2027-01-07T03:13:19+00:00"
+    },
+    {
+      "account_id": "ACC-1093",
+      "beneficiary_id": "MULE_WIRE_9013",
+      "campaign_id": "ATO-013",
+      "device_id": "fp_emu_7713",
+      "event_ids": [
+        "EVT-1243",
+        "EVT-1248",
+        "EVT-1256",
+        "EVT-1262",
+        "EVT-1267"
+      ],
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-07T05:30:15+00:00",
+      "takeover_amount_usd": 17523.71,
+      "takeover_event_id": "EVT-1267",
+      "takeover_timestamp": "2027-01-07T06:18:38+00:00"
+    },
+    {
+      "account_id": "ACC-1065",
+      "beneficiary_id": "NEW_BENE_70208",
+      "campaign_id": "ATO-014",
+      "device_id": "fp_unseen_5105_f15784",
+      "event_ids": [
+        "EVT-1351",
+        "EVT-1358",
+        "EVT-1375",
+        "EVT-1377",
+        "EVT-1383"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-07T09:06:43+00:00",
+      "takeover_amount_usd": 11154.26,
+      "takeover_event_id": "EVT-1383",
+      "takeover_timestamp": "2027-01-07T09:59:13+00:00"
+    },
+    {
+      "account_id": "ACC-1055",
+      "beneficiary_id": "NEW_BENE_70257",
+      "campaign_id": "ATO-015",
+      "device_id": "fp_unseen_5106_89c8d2",
+      "event_ids": [
+        "EVT-1466",
+        "EVT-1472",
+        "EVT-1476",
+        "EVT-1484",
+        "EVT-1491"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-07T13:07:05+00:00",
+      "takeover_amount_usd": 17592.06,
+      "takeover_event_id": "EVT-1491",
+      "takeover_timestamp": "2027-01-07T13:54:14+00:00"
+    },
+    {
+      "account_id": "ACC-1107",
+      "beneficiary_id": "MULE_WIRE_9012",
+      "campaign_id": "ATO-016",
+      "device_id": "fp_emu_7714",
+      "event_ids": [
+        "EVT-1548",
+        "EVT-1551",
+        "EVT-1556",
+        "EVT-1563",
+        "EVT-1579"
+      ],
+      "ring_id": "RING_ALPHA_PROXY",
+      "start_timestamp": "2027-01-07T16:10:31+00:00",
+      "takeover_amount_usd": 18339.65,
+      "takeover_event_id": "EVT-1579",
+      "takeover_timestamp": "2027-01-07T17:02:50+00:00"
+    },
+    {
+      "account_id": "ACC-1117",
+      "beneficiary_id": "CRYPTO_OFFRAMP_882",
+      "campaign_id": "ATO-017",
+      "device_id": "fp_simswap_4414",
+      "event_ids": [
+        "EVT-1672",
+        "EVT-1677",
+        "EVT-1680",
+        "EVT-1685",
+        "EVT-1697"
+      ],
+      "ring_id": "RING_BETA_SIMSWAP",
+      "start_timestamp": "2027-01-07T19:59:18+00:00",
+      "takeover_amount_usd": 16032.3,
+      "takeover_event_id": "EVT-1697",
+      "takeover_timestamp": "2027-01-07T20:54:23+00:00"
+    },
+    {
+      "account_id": "ACC-1071",
+      "beneficiary_id": "NEW_BENE_70285",
+      "campaign_id": "ATO-018",
+      "device_id": "fp_unseen_5107_560c95",
+      "event_ids": [
+        "EVT-1761",
+        "EVT-1763",
+        "EVT-1772",
+        "EVT-1780",
+        "EVT-1792"
+      ],
+      "ring_id": null,
+      "start_timestamp": "2027-01-07T23:52:20+00:00",
+      "takeover_amount_usd": 18051.95,
+      "takeover_event_id": "EVT-1792",
+      "takeover_timestamp": "2027-01-08T00:50:49+00:00"
+    }
+  ],
+  "dataset_sha256": "bafaa9c02e30ed75974f44aeacc907089c68a77475bc5a51ae1344d0876a144a",
+  "hard_negative_events": 60,
+  "ring_campaigns": {
+    "RING_ALPHA_PROXY": 5,
+    "RING_BETA_SIMSWAP": 5,
+    "standalone": 8
+  },
+  "seed": 42,
+  "takeover_steps": 18,
+  "total_accounts": 120,
+  "total_events": 2000,
+  "window_hours": 72
+}

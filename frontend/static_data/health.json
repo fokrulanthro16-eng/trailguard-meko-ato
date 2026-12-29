@@ -1,0 +1,26 @@
+{
+  "artifacts": {
+    "ab_benchmark_report": true,
+    "audit_db": true,
+    "dataset_summary": true,
+    "frontend": true
+  },
+  "benchmark_live_api_calls": 0,
+  "dataset_sha256": "bafaa9c02e30ed75974f44aeacc907089c68a77475bc5a51ae1344d0876a144a",
+  "dry_run": true,
+  "endpoints": [
+    "/api/health",
+    "/api/benchmark",
+    "/api/campaigns",
+    "/api/audit/verify",
+    "/api/audit/tamper-demo",
+    "/api/traces",
+    "/api/smoke-proof"
+  ],
+  "network_mode": "offline (DRY_RUN, no Meko API calls)",
+  "report_matches_dataset": true,
+  "server_live_api_calls": 0,
+  "service": "trailguard-api",
+  "status": "ok",
+  "version": "3.0"
+}

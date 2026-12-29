@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrailGuard - Cross-Channel ATO Defense (Meko Shared Memory)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cpath d='M16 4l10 4.5v7.5c0 6.2-4.2 10.8-10 12.5C10.2 26.8 6 22.2 6 16V8.5L16 4z' fill='none' stroke='%23a78bfa' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15' r='3.5' fill='%2334d399'/%3E%3C/svg%3E">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #121a30; --panel2: #18223d; --line: #24304f; --text: #e6ebf5; --muted: #8a96b3;
+    --good: #34d399; --warn: #fbbf24; --bad: #f87171; --accent: #a78bfa; --blue: #4dabf7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+           padding: 14px 22px; border-bottom: 1px solid var(--line); background: #0e1530; }
+  h1 { font-size: 18px; margin: 0; letter-spacing: .3px; }
+  h1 small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+  h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+           border: 1px solid var(--line); background: var(--panel2); color: var(--muted); }
+  .badge.ok { color: var(--good); border-color: #1f6f53; }
+  .badge.warn { color: var(--warn); border-color: #6b5317; }
+  .badge.bad { color: var(--bad); border-color: #7f2d2d; }
+  .pill-btn { cursor: pointer; font: inherit; font-size: 12px; transition: border-color .15s, background .15s; }
+  .pill-btn:hover { border-color: var(--accent); color: var(--text); }
+  .toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .toggle button { background: var(--panel); color: var(--muted); border: 0; padding: 8px 14px; cursor: pointer; font: inherit; }
+  .toggle button[aria-pressed="true"] { background: var(--accent); color: #140b33; font-weight: 600; }
+  .toggle button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); gap: 16px; padding: 16px 22px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+  #graphPanel { position: relative; padding: 0; overflow: hidden; height: 560px; }
+  #graph { position: absolute; inset: 0; }
+  #graph canvas { display: block; width: 100%; height: 100%; }
+  #graphTitle { position: absolute; top: 10px; left: 14px; z-index: 2; pointer-events: none; display: flex;
+                align-items: center; gap: 8px; flex-wrap: wrap; max-width: calc(100% - 210px); }
+  #graphTitle h2 { margin: 0; }
+  .graph-btn { pointer-events: auto; background: rgba(18,26,48,.92); color: var(--muted); border: 1px solid var(--line);
+               border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .graph-btn[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+  .graph-btn:hover { color: var(--text); border-color: var(--blue); }
+  .graph-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  #graphNotice { position: absolute; bottom: 10px; left: 14px; z-index: 2; color: var(--warn); font-size: 12px; }
+  #spotlightBanner { position: absolute; bottom: 10px; right: 14px; z-index: 2; display: none; background: rgba(18,26,48,.92);
+                     border: 1px solid var(--accent); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--text); }
+  .legend { position: absolute; top: 10px; right: 12px; z-index: 2; background: rgba(11,16,32,.82); border: 1px solid var(--line);
+            border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+  .legend div { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  #tooltip { position: absolute; z-index: 3; pointer-events: none; background: rgba(8,12,26,.95); border: 1px solid var(--line);
+             border-radius: 8px; padding: 8px 10px; font-size: 12px; white-space: pre-line; display: none; max-width: 320px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .card .k { color: var(--muted); font-size: 12px; }
+  .card .v { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .card .d { font-size: 12px; margin-top: 2px; color: var(--muted); }
+  .good { color: var(--good) !important; } .bad { color: var(--bad) !important; } .warn { color: var(--warn) !important; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.sel, td.sel { background: rgba(167,139,250,.10); }
+  .wide { grid-column: 1 / -1; overflow-x: auto; }
+  .pill { display: inline-block; min-width: 22px; text-align: center; padding: 1px 5px; margin-right: 3px; border-radius: 5px;
+          font-size: 11px; font-weight: 600; color: #0b1020; }
+  .p-ALLOW { background: #64748b; } .p-STEP_UP_MFA { background: var(--warn); } .p-BLOCK_AND_FREEZE { background: var(--bad); }
+  button.action { background: var(--blue); color: #061427; border: 0; border-radius: 8px; padding: 7px 14px; font: inherit;
+                  font-weight: 600; cursor: pointer; }
+  button.action.danger { background: var(--bad); color: #20060a; }
+  button.action.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+  button.action:disabled { opacity: .5; cursor: wait; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px; }
+  .muted { color: var(--muted); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  #error { display: none; margin: 12px 22px 0; padding: 10px 14px; border: 1px solid #7f2d2d; border-radius: 10px;
+           background: #2a1218; color: var(--bad); }
+  /* Decision Traces */
+  .case-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .case-tab { text-align: left; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+              color: var(--text); cursor: pointer; font: inherit; transition: border-color .15s, background .15s; }
+  .case-tab:hover { border-color: var(--blue); }
+  .case-tab[aria-pressed="true"] { border-color: var(--accent); background: rgba(167,139,250,.14); }
+  .case-tab .ct-k { font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--accent); font-weight: 600; }
+  .case-tab .ct-t { font-weight: 600; margin-top: 2px; }
+  .case-tab .ct-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .trace-meta { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+                display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .trace-summary { flex: 1 1 420px; font-size: 13px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+         border: 1px solid var(--line); background: var(--bg); margin-right: 4px; }
+  .tag.allow { color: var(--good); border-color: #1f6f53; }
+  .tag.step { color: var(--warn); border-color: #6b5317; }
+  .tag.block { color: var(--bad); border-color: #7f2d2d; }
+  .wrap-cell { white-space: normal; min-width: 180px; }
+  /* Tamper Alert */
+  #tamperBox { display: none; margin-top: 12px; border: 1px solid #b91c1c; background: rgba(127, 29, 29, 0.22);
+               border-radius: 10px; padding: 12px 14px; }
+  .tamper-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+  .tamper-kv { background: rgba(11,16,32,.75); border: 1px solid #7f2d2d; border-radius: 8px; padding: 8px 10px; }
+  .tamper-kv .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+  .tamper-kv .v { font-size: 12px; margin-top: 2px; word-break: break-all; }
+  /* Smoke Modal */
+  #smokeModal { display: none; position: fixed; inset: 0; z-index: 20; background: rgba(5, 8, 18, 0.78);
+                align-items: center; justify-content: center; padding: 18px; }
+  #smokeModal.open { display: flex; }
+  .modal-card { width: min(760px, 100%); max-height: 85vh; overflow: auto; background: var(--panel);
+                border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  @media (max-width: 1050px) { main { grid-template-columns: 1fr; } .case-tabs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>TrailGuard <small>Cross-channel ATO defense with Meko shared memory</small></h1>
+  <div class="row" style="margin:0">
+    <span id="staticBadge" class="badge warn" style="display:none" title="Serving precomputed snapshot JSON from ./static_data/">Static Judge Preview</span>
+    <button id="smokePill" type="button" class="badge pill-btn" title="Click to view redacted live Meko smoke proof">Live Meko proof: loading...</button>
+    <span id="health" class="badge">checking health...</span>
+    <div class="toggle" role="group" aria-label="Benchmark mode">
+      <button id="btnA" type="button" data-mode="siloed_baseline" aria-pressed="false"
+              title="Shortcut: A">Mode A - Siloed baseline</button>
+      <button id="btnB" type="button" data-mode="meko_shared_memory" aria-pressed="true"
+              title="Shortcut: B">Mode B - Meko shared memory</button>
+    </div>
+  </div>
+</header>
+<div id="error" role="alert"></div>
+<main>
+  <section class="panel" id="graphPanel" aria-label="3D fraud graph">
+    <div id="graphTitle"><h2 id="graphHeading">3D fraud graph</h2>
+      <button id="labelBtn" type="button" class="graph-btn" aria-pressed="false" data-labels="hover"
+              title="Toggle node labels (shortcut: L)">Labels: Hover only</button>
+      <button id="resetCamBtn" type="button" class="graph-btn" title="Reset camera & clear spotlight (shortcut: R)">Reset View (R)</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="graph"></div>
+    <div id="tooltip"></div>
+    <div id="graphNotice"></div>
+    <div id="spotlightBanner"></div>
+  </section>
+  <section class="panel" aria-label="Metrics">
+    <h2 id="metricsHeading">Metrics</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section class="panel wide" aria-label="Forensic decision traces">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Forensic Decision Traces &amp; 3D Spotlight (Shortcuts: 1, 2, 3, R)</h2>
+      <button id="clearTraceBtn" type="button" class="action ghost" style="padding:4px 10px;font-size:12px">Clear Spotlight (R)</button>
+    </div>
+    <div class="case-tabs" id="caseTabs"></div>
+    <div id="traceBody"></div>
+  </section>
+  <section class="panel wide" aria-label="A/B comparison">
+    <h2>A/B comparison (same 2,000 events, same specialist agents)</h2>
+    <table id="compare"></table>
+  </section>
+  <section class="panel wide" aria-label="Campaigns">
+    <h2 id="campaignHeading">Campaigns</h2>
+    <table id="campaigns"></table>
+  </section>
+  <section class="panel wide" aria-label="Audit chain">
+    <h2>Tamper-evident SHA-256 audit chain</h2>
+    <div class="row">
+      <button class="action" id="verifyBtn" type="button">Re-verify audit chains</button>
+      <button class="action danger" id="tamperBtn" type="button">Simulate Tamper Attack</button>
+      <span id="auditSummary" class="muted"></span>
+    </div>
+    <div id="tamperBox" role="status"></div>
+    <table id="audit"></table>
+  </section>
+</main>
+<div id="smokeModal" role="dialog" aria-modal="true" aria-labelledby="smokeModalTitle">
+  <div class="modal-card">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="smokeModalTitle" style="margin:0">Live Meko Smoke Proof (Redacted, Zero Secrets)</h2>
+      <button id="smokeClose" type="button" class="action ghost" style="padding:4px 10px;font-size:12px">Close (Esc)</button>
+    </div>
+    <div id="smokeModalBody"></div>
+  </div>
+</div>
+<script type="module">
+"use strict";
+
+const MODE_A = "siloed_baseline";
+const MODE_B = "meko_shared_memory";
+const MODE_LABEL = { [MODE_A]: "Mode A - Siloed baseline", [MODE_B]: "Mode B - Meko shared memory" };
+const OUTCOME_COLOR = { stopped: 0x34d399, step5: 0xfbbf24, lost: 0xf87171, unknown: 0x64748b };
+const RING_COLOR = { RING_ALPHA_PROXY: 0xff922b, RING_BETA_SIMSWAP: 0x22b8cf, STANDALONE: 0xadb5bd };
+const TYPE_COLOR = { account: 0x4dabf7, device: 0x94a3b8, beneficiary: 0xf783ac, pattern: 0xa78bfa };
+
+const STATIC_FALLBACK = {
+  "/api/health": "./static_data/health.json",
+  "/api/benchmark": "./static_data/benchmark.json",
+  "/api/campaigns": "./static_data/campaigns.json",
+  "/api/audit/verify": "./static_data/audit_verify.json",
+  "/api/audit/tamper-demo": "./static_data/audit_tamper_demo.json",
+  "/api/traces": "./static_data/traces.json",
+  "/api/smoke-proof": "./static_data/smoke_proof.json",
+};
+
+const state = {
+  mode: MODE_B,
+  labels: "hover",
+  bench: null,
+  camps: null,
+  traces: null,
+  smoke: null,
+  activeCaseId: null,
+  spotlightSet: new Set(),
+  staticFallback: false,
+  view: null,
+  outcomeById: new Map(),
+};
+
+function labelShown(n, hovered) {
+  return state.labels === "all" || n.type === "ring" || hovered || state.spotlightSet.has(n.id);
+}
+
+// ------------------------------------------------------------------ helpers
+function el(tag, props, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const c of children) if (c !== null && c !== undefined) n.append(c instanceof Node ? c : String(c));
+  return n;
+}
+const hex = (c) => "#" + c.toString(16).padStart(6, "0");
+const usd = (v) => (v === null || v === undefined) ? "n/a"
+  : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (v) => (v === null || v === undefined) ? "n/a" : (Number.isInteger(v) ? String(v) : Number(v).toFixed(2));
+const short = (h) => h ? h.slice(0, 12) + "..." + h.slice(-6) : "n/a";
+
+function markStaticMode() {
+  if (!state.staticFallback) {
+    state.staticFallback = true;
+    document.getElementById("staticBadge").style.display = "inline-flex";
+  }
+}
+
+async function fetchJsonStrict(url) {
+  const r = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
+  let body = null;
+  try { body = await r.json(); } catch (e) { body = { error: "invalid JSON from " + url }; }
+  if (!r.ok) throw new Error((body && body.error) || ("HTTP " + r.status));
+  return body;
+}
+
+async function getJSON(url) {
+  const basePath = url.split("?")[0];
+  const fallback = STATIC_FALLBACK[basePath];
+  if (state.staticFallback && fallback) return fetchJsonStrict(fallback);
+  try {
+    return await fetchJsonStrict(url);
+  } catch (err) {
+    if (!fallback) throw err;
+    const data = await fetchJsonStrict(fallback);
+    markStaticMode();
+    return data;
+  }
+}
+
+function showError(msg) {
+  const box = document.getElementById("error");
+  box.textContent = msg;
+  box.style.display = "block";
+}
+
+// ------------------------------------------------------------------ metrics
+const METRICS = [
+  { key: "campaigns_stopped_pre_takeover", label: "Campaigns stopped pre-takeover", better: "up",
+    fmt: (v, m) => v + " / " + m.total_campaigns },
+  { key: "takeovers_completed_step5", label: "Takeovers completed (step-5 wire)", better: "down" },
+  { key: "usd_prevented", label: "USD prevented", better: "up", fmt: usd, money: true },
+  { key: "usd_lost", label: "USD lost", better: "down", fmt: usd, money: true },
+  { key: "mean_detection_step_all", label: "Mean first-block step (all)", better: "down" },
+  { key: "mean_detection_step_repeat_rings", label: "Mean first-block step (repeat rings)", better: "down" },
+  { key: "step1_ring_interceptions", label: "Repeat-ring step-1 interceptions", better: "up" },
+  { key: "false_positives_total", label: "False positives (total)", better: "down" },
+  { key: "false_positives_hard_negatives", label: "Hard-negative false positives (/60)", better: "down" },
+  { key: "benign_block_rate_pct", label: "Benign block rate (%)", better: "down" },
+  { key: "pattern_promotions", label: "Collective-learning promotions", tele: true },
+  { key: "live_api_calls", label: "Live Meko API calls", tele: true },
+  { key: "audit_receipt_count", label: "Audit receipts" },
+  { key: "audit_chain_valid", label: "Audit chain valid", fmt: (v) => v ? "yes" : "NO" },
+];
+const metricValue = (m, d) => d.tele ? (m.meko_telemetry || {})[d.key] : m[d.key];
+
+function deltaInfo(d, sel, other) {
+  const a = metricValue(sel, d), b = metricValue(other, d);
+  if (typeof a !== "number" || typeof b !== "number" || !d.better) return null;
+  const diff = a - b;
+  if (Math.abs(diff) < 1e-9) return { text: "same as other mode", cls: "" };
+  const good = (d.better === "up") === (diff > 0);
+  const text = (diff > 0 ? "+" : "-") + (d.money ? usd(Math.abs(diff)) : num(Math.abs(diff)));
+  return { text: text + " vs " + (state.mode === MODE_A ? "B" : "A"), cls: good ? "good" : "bad" };
+}
+
+function renderCards() {
+  const modes = state.bench.modes;
+  const sel = modes[state.mode], other = modes[state.mode === MODE_A ? MODE_B : MODE_A];
+  document.getElementById("metricsHeading").textContent = "Metrics - " + MODE_LABEL[state.mode];
+  const wrap = document.getElementById("cards");
+  wrap.replaceChildren();
+  for (const d of METRICS) {
+    const v = metricValue(sel, d);
+    const shown = d.fmt ? d.fmt(v, sel) : num(v);
+    let cls = "v";
+    if (d.key === "audit_chain_valid") cls += v ? " good" : " bad";
+    if (d.key === "live_api_calls") cls += v === 0 ? " good" : " bad";
+    const di = deltaInfo(d, sel, other);
+    wrap.append(el("div", { class: "card" },
+      el("div", { class: "k", text: d.label }),
+      el("div", { class: cls, text: shown }),
+      el("div", { class: "d " + (di ? di.cls : ""), text: di ? di.text : "\u00a0" })));
+  }
+}
+
+function renderCompare() {
+  const { modes, delta_b_minus_a: delta } = state.bench;
+  const a = modes[MODE_A], b = modes[MODE_B];
+  const selA = state.mode === MODE_A ? "sel" : "", selB = state.mode === MODE_B ? "sel" : "";
+  const t = document.getElementById("compare");
+  t.replaceChildren(el("tr", {},
+    el("th", { text: "Metric" }), el("th", { class: "num " + selA, text: "A: siloed_baseline" }),
+    el("th", { class: "num " + selB, text: "B: meko_shared_memory" }), el("th", { class: "num", text: "Delta (B-A)" })));
+  for (const d of METRICS) {
+    const va = metricValue(a, d), vb = metricValue(b, d);
+    const f = (v, m) => d.fmt ? d.fmt(v, m) : num(v);
+    let dv = delta && delta[d.key];
+    if ((dv === undefined || dv === null) && typeof va === "number" && typeof vb === "number" && d.better) dv = vb - va;
+    let dtext = "", dcls = "num";
+    if (typeof dv === "number" && d.better) {
+      dtext = Math.abs(dv) < 1e-9 ? "0" : (dv > 0 ? "+" : "-") + (d.money ? usd(Math.abs(dv)) : num(Math.abs(dv)));
+      if (Math.abs(dv) >= 1e-9) dcls += ((d.better === "up") === (dv > 0)) ? " good" : " bad";
+    }
+    t.append(el("tr", {},
+      el("td", { text: d.label }), el("td", { class: "num " + selA, text: f(va, a) }),
+      el("td", { class: "num " + selB, text: f(vb, b) }), el("td", { class: dcls, text: dtext })));
+  }
+}
+
+// ------------------------------------------------------------------ decision traces
+function decTagClass(dec) {
+  if (dec === "ALLOW") return "tag allow";
+  if (dec === "STEP_UP_MFA") return "tag step";
+  return "tag block";
+}
+
+function summarizeMekoOps(ops) {
+  const parts = [];
+  for (const op of ops || []) {
+    if (op.op === "read" && op.datapack === "ato-raw-signals") {
+      const ch = (op.prior_risk_channels || []).length ? " [" + op.prior_risk_channels.join("+") + "]" : "";
+      parts.push("read raw(" + op.rows_returned + ")" + ch);
+    } else if (op.op === "read" && op.datapack === "ato-confirmed-patterns" && (op.pattern_hits || []).length) {
+      parts.push("pattern hit: " + op.pattern_hits.join(", "));
+    } else if (op.op === "write" && op.datapack === "ato-raw-signals") {
+      parts.push("write " + op.kind);
+    } else if (op.op === "write" && op.datapack === "ato-confirmed-patterns") {
+      parts.push("promote " + op.pattern_id);
+    }
+  }
+  return parts.length ? parts.join(" | ") : "read clean (0 hits)";
+}
+
+function selectTraceCase(caseId) {
+  state.activeCaseId = caseId;
+  const traces = state.traces;
+  if (!traces) return;
+  const found = traces.cases.find((c) => c.case_id === caseId) || null;
+  state.spotlightSet = new Set(found ? (found.graph_node_ids || []) : []);
+
+  const banner = document.getElementById("spotlightBanner");
+  if (found) {
+    banner.textContent = "Spotlight: Case " + found.case_number + " (" + found.subtitle + ") - press R to reset";
+    banner.style.display = "block";
+  } else {
+    banner.style.display = "none";
+  }
+  renderTracePanel();
+  if (state.view && state.view.focusNodes) {
+    state.view.focusNodes(found ? found.graph_node_ids : [], found ? found.graph_focus : null);
+  }
+}
+
+function renderTracePanel() {
+  const traces = state.traces;
+  const tabsWrap = document.getElementById("caseTabs");
+  const bodyWrap = document.getElementById("traceBody");
+  if (!traces || !traces.cases) {
+    tabsWrap.replaceChildren();
+    bodyWrap.replaceChildren(el("div", { class: "muted", text: "Decision traces unavailable." }));
+    return;
+  }
+  if (!state.activeCaseId && traces.cases.length) {
+    state.activeCaseId = traces.cases[0].case_id;
+  }
+  const active = traces.cases.find((c) => c.case_id === state.activeCaseId) || traces.cases[0];
+
+  tabsWrap.replaceChildren(...traces.cases.map((c) => {
+    const pressed = active && c.case_id === active.case_id;
+    return el("button", {
+      type: "button",
+      class: "case-tab",
+      "data-case-id": c.case_id,
+      "aria-pressed": String(Boolean(pressed)),
+      onclick: () => selectTraceCase(c.case_id),
+    },
+      el("div", { class: "ct-k", text: "Case " + c.case_number + " (Key " + c.case_number + ")" }),
+      el("div", { class: "ct-t", text: c.title }),
+      el("div", { class: "ct-s mono", text: c.subtitle }));
+  }));
+
+  if (!active) {
+    bodyWrap.replaceChildren();
+    return;
+  }
+
+  const protectedLabel = active.usd_protected > 0
+    ? "Protected: " + usd(active.usd_protected)
+    : "Precision: 0/60 false positives";
+  const meta = el("div", { class: "trace-meta" },
+    el("div", { class: "trace-summary", text: active.summary }),
+    el("div", {},
+      el("span", { class: "badge ok", text: protectedLabel }),
+      el("span", { class: "badge", text: "3D nodes: " + (active.graph_node_ids || []).length })));
+
+  const table = el("table", {},
+    el("tr", {},
+      el("th", { class: "num", text: "Step" }),
+      el("th", { text: "Event / Channel" }),
+      el("th", { text: "Agent (Base)" }),
+      el("th", { text: "Mode A (Siloed)" }),
+      el("th", { text: "Mode B (Meko)" }),
+      el("th", { text: "Meko Memory Reads / Writes" }),
+      el("th", { text: "SHA-256 Receipt (Mode B)" })));
+
+  for (const s of active.timeline) {
+    const ma = s.mode_a, mb = s.mode_b;
+    const receiptText = mb.receipt_sha256
+      ? "seq " + mb.seq + ": " + short(mb.receipt_sha256)
+      : (ma.receipt_sha256 ? "ALLOW (A FP seq " + ma.seq + ": " + short(ma.receipt_sha256) + ")" : "ALLOW");
+    const receiptTitle = mb.receipt_sha256
+      ? ("prev=" + mb.prev_hash + "\nhash=" + mb.receipt_sha256)
+      : (ma.receipt_sha256 ? ("Mode A FP prev=" + ma.prev_hash + "\nhash=" + ma.receipt_sha256) : "");
+    table.append(el("tr", {},
+      el("td", { class: "num mono", text: String(s.step) }),
+      el("td", { class: "mono", text: s.event_id + " | " + s.channel + "/" + s.action }),
+      el("td", { class: "mono", text: s.specialist_agent + " (" + s.base_score.toFixed(2) + ")" }),
+      el("td", {},
+        el("span", { class: decTagClass(ma.decision), text: ma.decision }),
+        el("span", { class: "mono muted", text: ma.risk_score.toFixed(2) })),
+      el("td", {},
+        el("span", { class: decTagClass(mb.decision), text: mb.decision }),
+        el("span", { class: "mono", text: mb.risk_score.toFixed(2) })),
+      el("td", { class: "wrap-cell mono", text: summarizeMekoOps(s.meko_ops) }),
+      el("td", { class: "mono muted", title: receiptTitle, text: receiptText })));
+  }
+
+  bodyWrap.replaceChildren(meta, el("div", { style: "overflow-x:auto" }, table));
+}
+
+// ------------------------------------------------------------------ campaigns
+function outcomeKind(o) {
+  if (!o) return "unknown";
+  if (o.stopped_pre_takeover) return "stopped";
+  if (o.takeover_prevented) return "step5";
+  return "lost";
+}
+const OUTCOME_TEXT = { stopped: "stopped pre-takeover", step5: "blocked at step-5 wire", lost: "TAKEOVER COMPLETED",
+                       unknown: "no report" };
+
+function renderCampaigns() {
+  const camps = state.camps.campaigns;
+  const t = document.getElementById("campaigns");
+  document.getElementById("campaignHeading").textContent =
+    "Campaigns (" + camps.length + ") - " + MODE_LABEL[state.mode];
+  t.replaceChildren(el("tr", {}, ...["Campaign", "Ring", "Account", "Device", "Beneficiary", "Step decisions 1-5",
+    "First block", "Step-5 wire", "Outcome", "Pattern hits (B)"].map((h, i) =>
+    el("th", { class: (i === 6 || i === 7 || i === 9) ? "num" : "", text: h }))));
+  for (const c of camps) {
+    const o = c.outcomes[state.mode];
+    const kind = outcomeKind(o);
+    const pills = el("span");
+    (o ? o.step_decisions : []).forEach((dec, i) =>
+      pills.append(el("span", { class: "pill p-" + dec, title: "step " + (i + 1) + ": " + dec, text: String(i + 1) })));
+    t.append(el("tr", {},
+      el("td", { class: "mono", text: c.campaign_id + (o && o.is_repeat_ring ? " (repeat)" : "") }),
+      el("td", { text: c.ring, style: "color:" + hex(RING_COLOR[c.ring] || 0xadb5bd) }),
+      el("td", { class: "mono", text: c.account_id }),
+      el("td", { class: "mono", text: c.device_id }),
+      el("td", { class: "mono", text: c.beneficiary_id }),
+      el("td", {}, pills),
+      el("td", { class: "num", text: o && o.first_block_step ? "step " + o.first_block_step : "-" }),
+      el("td", { class: "num", text: usd(c.takeover_amount_usd) }),
+      el("td", { class: kind === "stopped" ? "good" : kind === "step5" ? "warn" : "bad", text: OUTCOME_TEXT[kind] }),
+      el("td", { class: "num", text: state.mode === MODE_B ? String(c.matched_patterns.length) : "-" })));
+  }
+}
+
+// ------------------------------------------------------------------ audit & tamper demo
+async function runAudit() {
+  const btn = document.getElementById("verifyBtn");
+  const summary = document.getElementById("auditSummary");
+  const t = document.getElementById("audit");
+  btn.disabled = true;
+  summary.textContent = "verifying...";
+  try {
+    const res = await getJSON("/api/audit/verify");
+    summary.textContent = (res.all_valid ? "All chains valid" : "INTEGRITY FAILURE") + " - " + res.runs_checked +
+      " run(s) re-hashed at " + new Date().toLocaleTimeString();
+    summary.className = res.all_valid ? "good" : "bad";
+    t.replaceChildren(el("tr", {}, ...["Run", "Mode", "Status", "Receipts", "Chain head", "Matches report", "Message"]
+      .map((h, i) => el("th", { class: i === 3 ? "num" : "", text: h }))));
+    for (const r of res.runs) {
+      t.append(el("tr", {},
+        el("td", { class: "mono", text: r.run_id }), el("td", { text: r.mode }),
+        el("td", { class: r.valid ? "good" : "bad", text: r.valid ? "VALID" : "TAMPERED" }),
+        el("td", { class: "num", text: String(r.receipt_count) }),
+        el("td", { class: "mono", title: r.chain_head_sha256 || "", text: short(r.chain_head_sha256) }),
+        el("td", { class: r.matches_report === false ? "bad" : "", text: r.matches_report === null ? "n/a"
+          : (r.matches_report ? "yes" : "NO") }),
+        el("td", { class: "muted", text: r.message })));
+    }
+  } catch (e) {
+    summary.textContent = "audit verification unavailable: " + e.message;
+    summary.className = "bad";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function runTamperDemo() {
+  const btn = document.getElementById("tamperBtn");
+  const box = document.getElementById("tamperBox");
+  btn.disabled = true;
+  box.style.display = "block";
+  box.replaceChildren(el("div", { class: "muted", text: "Running in-memory SQLite tamper test..." }));
+  try {
+    const res = await getJSON("/api/audit/tamper-demo");
+    const caught = res.before_valid === true && res.after_valid === false;
+    box.replaceChildren(
+      el("div", { class: "row", style: "justify-content:space-between;margin-bottom:6px" },
+        el("strong", {
+          class: caught ? "bad" : "warn",
+          text: caught
+            ? "TAMPER DETECTED IN-MEMORY (Real trailguard_audit.db on disk is 100% untouched)"
+            : "Tamper demo result",
+        }),
+        el("span", { class: "badge ok", text: "before_valid=" + res.before_valid + " -> after_valid=" + res.after_valid })),
+      el("div", { class: "muted", text: res.detection_message }),
+      el("div", { class: "tamper-grid" },
+        el("div", { class: "tamper-kv" },
+          el("div", { class: "k", text: "Mutated Row (In-Memory :memory:)" }),
+          el("div", { class: "v mono", text: "receipt #" + res.tampered_receipt_index + " (seq " + res.tampered_seq +
+            ", " + res.tampered_event_id + "): " + res.original_value + " -> " + res.tampered_value })),
+        el("div", { class: "tamper-kv" },
+          el("div", { class: "k", text: "Expected Chain Hash" }),
+          el("div", { class: "v mono good", text: res.expected_hash })),
+        el("div", { class: "tamper-kv" },
+          el("div", { class: "k", text: "Actual Tampered Hash" }),
+          el("div", { class: "v mono bad", text: res.actual_hash }))));
+  } catch (e) {
+    box.replaceChildren(el("div", { class: "bad", text: "Tamper demo failed: " + e.message }));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ------------------------------------------------------------------ smoke proof modal
+function renderSmokePill(proof) {
+  const pill = document.getElementById("smokePill");
+  if (!proof || proof.overall_status === "not_run") {
+    pill.textContent = "Meko live proof: not run";
+    pill.className = "badge pill-btn";
+    return;
+  }
+  const steps = proof.steps || [];
+  const okWrites = steps.filter((s) => s.status === "ok").length;
+  const calls = proof.live_api_calls_used !== undefined ? proof.live_api_calls_used : 0;
+  const sha = proof.proof_sha256 ? proof.proof_sha256.slice(0, 10) : "n/a";
+  pill.textContent = "Live Meko: " + okWrites + "/" + steps.length + " steps ok | " +
+    calls + "/" + (proof.max_calls || 8) + " calls | sha256 " + sha;
+  pill.className = "badge pill-btn " + (okWrites > 0 ? "ok" : "warn");
+}
+
+function openSmokeModal() {
+  const modal = document.getElementById("smokeModal");
+  const body = document.getElementById("smokeModalBody");
+  const p = state.smoke;
+  if (!p) {
+    body.replaceChildren(el("div", { class: "muted", text: "Smoke proof not loaded." }));
+  } else {
+    const dp = p.datapacks || {};
+    const table = el("table", {},
+      el("tr", {},
+        el("th", { text: "Step" }),
+        el("th", { text: "Status" }),
+        el("th", { class: "num", text: "Calls" }),
+        el("th", { class: "num", text: "Latency" }),
+        el("th", { text: "Detail" })));
+    for (const s of (p.steps || [])) {
+      table.append(el("tr", {},
+        el("td", { class: "mono", text: s.step }),
+        el("td", { class: s.status === "ok" ? "good" : "warn", text: String(s.status).toUpperCase() }),
+        el("td", { class: "num", text: String(s.calls_used || 0) }),
+        el("td", { class: "num", text: s.latency_ms !== undefined ? Number(s.latency_ms).toFixed(1) + " ms" : "-" }),
+        el("td", { class: "wrap-cell mono", text: s.detail || "" })));
+    }
+    body.replaceChildren(
+      el("div", { class: "row", style: "margin-top:8px" },
+        el("span", { class: "badge", text: "run_id: " + (p.smoke_run_id || "n/a") }),
+        el("span", { class: "badge", text: "calls: " + (p.live_api_calls_used || 0) + " / " + (p.max_calls || 8) }),
+        el("span", { class: "badge ok", text: "secrets: " + (p.contains_credentials ? "YES" : "0 (redacted)") })),
+      el("div", { class: "mono muted", style: "margin-bottom:8px;word-break:break-all",
+        text: "proof_sha256: " + (p.proof_sha256 || "n/a") }),
+      el("div", { class: "mono muted", style: "margin-bottom:10px",
+        text: "ato-raw-signals: " + (dp["ato-raw-signals"] || "n/a") +
+          " | ato-confirmed-patterns: " + (dp["ato-confirmed-patterns"] || "n/a") }),
+      table);
+  }
+  modal.classList.add("open");
+}
+
+function closeSmokeModal() {
+  document.getElementById("smokeModal").classList.remove("open");
+}
+
+// ------------------------------------------------------------------ graph layout (deterministic)
+function hash01(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 100000) / 100000;
+}
+function layoutGraph(graph) {
+  const nodes = graph.nodes.map((n) => ({ ...n, x: (hash01(n.id + "x") - 0.5) * 220, y: (hash01(n.id + "y") - 0.5) * 220,
+                                          z: (hash01(n.id + "z") - 0.5) * 220, vx: 0, vy: 0, vz: 0 }));
+  const idx = new Map(nodes.map((n, i) => [n.id, i]));
+  const links = graph.links.map((l) => ({ ...l, s: idx.get(l.source), t: idx.get(l.target) }))
+    .filter((l) => l.s !== undefined && l.t !== undefined);
+  const rings = nodes.filter((n) => n.type === "ring").sort((p, q) => p.id.localeCompare(q.id));
+  rings.forEach((n, i) => {
+    const ang = (i / Math.max(rings.length, 1)) * Math.PI * 2;
+    n.x = Math.cos(ang) * 95; n.y = 0; n.z = Math.sin(ang) * 95; n.pinned = true;
+  });
+  const REST = { ring_member: 48, pattern_match: 42, uses_account: 22, uses_device: 22, uses_beneficiary: 26 };
+  const ITER = 320;
+  for (let it = 0; it < ITER; it++) {
+    const alpha = 1 - it / ITER;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+        const d2 = Math.max(dx * dx + dy * dy + dz * dz, 4);
+        const f = (1400 / d2) * alpha;
+        const d = Math.sqrt(d2);
+        a.vx += dx / d * f; a.vy += dy / d * f; a.vz += dz / d * f;
+        b.vx -= dx / d * f; b.vy -= dy / d * f; b.vz -= dz / d * f;
+      }
+    }
+    for (const l of links) {
+      const a = nodes[l.s], b = nodes[l.t];
+      const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+      const d = Math.max(Math.sqrt(dx * dx + dy * dy + dz * dz), 0.01);
+      const f = (d - (REST[l.kind] || 30)) * 0.06 * alpha;
+      a.vx += dx / d * f; a.vy += dy / d * f; a.vz += dz / d * f;
+      b.vx -= dx / d * f; b.vy -= dy / d * f; b.vz -= dz / d * f;
+    }
+    for (const n of nodes) {
+      if (n.pinned) { n.vx = n.vy = n.vz = 0; continue; }
+      n.vx -= n.x * 0.002; n.vy -= n.y * 0.004; n.vz -= n.z * 0.002;
+      n.x += n.vx; n.y += n.vy; n.z += n.vz;
+      n.vx *= 0.55; n.vy *= 0.55; n.vz *= 0.55;
+    }
+  }
+  return { nodes, links };
+}
+
+function nodeColor(n, mode) {
+  if (n.type === "ring") return RING_COLOR[n.label] || 0xadb5bd;
+  if (n.type === "campaign") {
+    const per = state.outcomeById.get(n.label);
+    return OUTCOME_COLOR[outcomeKind(per ? per[mode] : null)];
+  }
+  return TYPE_COLOR[n.type] || 0xadb5bd;
+}
+function nodeVisible(n, mode) { return n.type !== "pattern" || mode === MODE_B; }
+function linkVisible(l, mode) { return l.kind !== "pattern_match" || mode === MODE_B; }
+function tooltipText(n) {
+  if (n.type === "campaign") {
+    const per = state.outcomeById.get(n.label) || {};
+    const o = per[state.mode];
+    return n.label + " | " + n.ring + "\nstep-5 wire " + usd(n.takeover_amount_usd) + "\n" +
+      (o ? "first block: " + (o.first_block_step ? "step " + o.first_block_step : "never") + "\n" +
+           OUTCOME_TEXT[outcomeKind(o)] + "\n" + o.step_decisions.join(" > ") : "no report");
+  }
+  if (n.type === "pattern") {
+    return "Confirmed pattern " + n.id.slice(8) + "\n" + n.label + (n.asn ? " @ " + n.asn : "") +
+      "\npromoted from " + (n.source_campaign_id || "?") + " at " + (n.promoted_at || "?");
+  }
+  return n.type + ": " + n.label;
+}
+
+function renderLegend() {
+  const items = [
+    ["Stopped pre-takeover", OUTCOME_COLOR.stopped], ["Blocked at step-5 wire", OUTCOME_COLOR.step5],
+    ["Takeover completed", OUTCOME_COLOR.lost], ["RING_ALPHA_PROXY", RING_COLOR.RING_ALPHA_PROXY],
+    ["RING_BETA_SIMSWAP", RING_COLOR.RING_BETA_SIMSWAP], ["Standalone", RING_COLOR.STANDALONE],
+    ["Account", TYPE_COLOR.account], ["Device", TYPE_COLOR.device], ["Beneficiary", TYPE_COLOR.beneficiary],
+    ["Confirmed pattern (B)", TYPE_COLOR.pattern]];
+  document.getElementById("legend").replaceChildren(...items.map(([t, c]) =>
+    el("div", {}, el("span", { class: "dot", style: "background:" + hex(c) }), el("span", { text: t }))));
+}
+
+// ------------------------------------------------------------------ Three.js view
+async function initThreeView(container, layout) {
+  let THREE, OrbitControls;
+  try {
+    THREE = await import("three");
+    ({ OrbitControls } = await import("three/addons/controls/OrbitControls.js"));
+  } catch (e) {
+    return null;
+  }
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x0b1020, 1);
+  container.append(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0b1020, 380, 900);
+  const camera = new THREE.PerspectiveCamera(55, 1, 1, 4000);
+  const DEFAULT_CAM = new THREE.Vector3(0, 140, 330);
+  const DEFAULT_TARGET = new THREE.Vector3(0, 0, 0);
+  camera.position.copy(DEFAULT_CAM);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.55;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.0);
+  sun.position.set(120, 220, 160);
+  scene.add(sun);
+
+  function label(text, color) {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.font = "600 34px Segoe UI, sans-serif";
+    canvas.width = Math.ceil(ctx.measureText(text).width) + 16;
+    canvas.height = 46;
+    ctx.font = "600 34px Segoe UI, sans-serif";
+    ctx.fillStyle = hex(color);
+    ctx.fillText(text, 8, 35);
+    const tex = new THREE.CanvasTexture(canvas);
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+    sprite.scale.set(canvas.width / 5, canvas.height / 5, 1);
+    return sprite;
+  }
+
+  const meshes = [];
+  const meshById = new Map();
+  for (const n of layout.nodes) {
+    let geo;
+    if (n.type === "ring") geo = new THREE.IcosahedronGeometry(9, 1);
+    else if (n.type === "campaign") geo = new THREE.SphereGeometry(3.5 + (n.takeover_amount_usd || 0) / 5000, 24, 16);
+    else if (n.type === "device") geo = new THREE.BoxGeometry(4.5, 4.5, 4.5);
+    else if (n.type === "beneficiary") geo = new THREE.ConeGeometry(3.2, 7, 14);
+    else if (n.type === "pattern") geo = new THREE.OctahedronGeometry(6.5);
+    else geo = new THREE.SphereGeometry(2.8, 16, 12);
+    const color = nodeColor(n, state.mode);
+    const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.18, roughness: 0.45,
+                                                 metalness: 0.1, transparent: true, opacity: 1.0 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(n.x, n.y, n.z);
+    mesh.userData.node = n;
+    scene.add(mesh);
+    meshes.push(mesh);
+    meshById.set(n.id, mesh);
+    if (n.type === "ring" || n.type === "campaign" || n.type === "pattern" || n.type === "account") {
+      const s = label(n.label, n.type === "ring" ? color : 0xe6ebf5);
+      s.position.set(n.x, n.y + (n.type === "ring" ? 15 : 9), n.z);
+      s.userData.node = n;
+      scene.add(s);
+      mesh.userData.label = s;
+    }
+  }
+
+  function linkSegments(filterFn, color, opacity) {
+    const pts = [];
+    for (const l of layout.links) {
+      if (!filterFn(l)) continue;
+      const a = layout.nodes[l.s], b = layout.nodes[l.t];
+      pts.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    const seg = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+    scene.add(seg);
+    return seg;
+  }
+  const baseLinks = linkSegments((l) => l.kind !== "pattern_match", 0x41507a, 0.55);
+  const patternLinks = linkSegments((l) => l.kind === "pattern_match", 0xa78bfa, 0.9);
+  const focusMat = new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.95 });
+  const focusLines = new THREE.LineSegments(new THREE.BufferGeometry(), focusMat);
+  focusLines.visible = false;
+  scene.add(focusLines);
+
+  let hovered = null;
+  let camAnim = null;
+
+  function applyLabels() {
+    for (const m of meshes) {
+      if (m.userData.label) m.userData.label.visible = m.visible && labelShown(m.userData.node, m === hovered);
+    }
+  }
+
+  function applySpotlight() {
+    const active = state.spotlightSet.size > 0;
+    baseLinks.material.opacity = active ? 0.14 : 0.55;
+    patternLinks.material.opacity = active ? 0.25 : 0.9;
+    for (const m of meshes) {
+      const hit = state.spotlightSet.has(m.userData.node.id);
+      m.material.opacity = !active || hit ? 1.0 : 0.16;
+      m.material.emissiveIntensity = hit ? 0.65 : 0.18;
+    }
+    if (active) {
+      const pts = [];
+      for (const l of layout.links) {
+        if (!linkVisible(l, state.mode)) continue;
+        const a = layout.nodes[l.s], b = layout.nodes[l.t];
+        if (state.spotlightSet.has(a.id) && state.spotlightSet.has(b.id)) {
+          pts.push(a.x, a.y, a.z, b.x, b.y, b.z);
+        }
+      }
+      focusLines.geometry.dispose();
+      focusLines.geometry = new THREE.BufferGeometry();
+      focusLines.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      focusLines.visible = pts.length > 0;
+    } else {
+      focusLines.visible = false;
+    }
+    applyLabels();
+  }
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const tooltip = document.getElementById("tooltip");
+  renderer.domElement.addEventListener("pointermove", (ev) => {
+    const rect = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hit = raycaster.intersectObjects(meshes.filter((m) => m.visible), false)[0];
+    const next = hit ? hit.object : null;
+    if (next !== hovered) { hovered = next; applyLabels(); }
+    if (hit) {
+      tooltip.textContent = tooltipText(hit.object.userData.node);
+      tooltip.style.left = (ev.clientX - rect.left + 14) + "px";
+      tooltip.style.top = (ev.clientY - rect.top + 14) + "px";
+      tooltip.style.display = "block";
+      controls.autoRotate = false;
+    } else {
+      tooltip.style.display = "none";
+    }
+  });
+  renderer.domElement.addEventListener("pointerleave", () => {
+    tooltip.style.display = "none";
+    if (hovered) { hovered = null; applyLabels(); }
+    if (state.spotlightSet.size === 0) controls.autoRotate = true;
+  });
+
+  function resize() {
+    const w = container.clientWidth || 800, h = container.clientHeight || 560;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(container);
+  resize();
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const t = clock.getElapsedTime();
+    if (camAnim) {
+      camera.position.lerp(camAnim.pos, 0.08);
+      controls.target.lerp(camAnim.target, 0.08);
+      if (camera.position.distanceTo(camAnim.pos) < 0.8 && controls.target.distanceTo(camAnim.target) < 0.8) {
+        camAnim = null;
+      }
+    }
+    for (const m of meshes) {
+      const n = m.userData.node;
+      const isFocus = state.spotlightSet.has(n.id);
+      if (n.type === "campaign") {
+        const per = state.outcomeById.get(n.label);
+        const lost = outcomeKind(per ? per[state.mode] : null) === "lost";
+        m.scale.setScalar(isFocus ? 1.45 + 0.12 * Math.sin(t * 4) : (lost ? 1 + 0.22 * Math.sin(t * 5) : 1));
+      } else if (n.type === "pattern" || n.type === "ring") {
+        m.rotation.y = t * 0.8;
+        m.scale.setScalar(isFocus ? 1.35 : 1);
+      } else {
+        m.scale.setScalar(isFocus ? 1.45 : 1);
+      }
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+
+  return {
+    kind: "webgl",
+    update(mode) {
+      for (const m of meshes) {
+        const n = m.userData.node;
+        const c = nodeColor(n, mode);
+        m.material.color.setHex(c);
+        m.material.emissive.setHex(c);
+        m.visible = nodeVisible(n, mode);
+      }
+      if (hovered && !hovered.visible) hovered = null;
+      patternLinks.visible = mode === MODE_B;
+      applySpotlight();
+    },
+    setLabels() { applyLabels(); },
+    focusNodes(nodeIds, focusId) {
+      applySpotlight();
+      if (!nodeIds || !nodeIds.length) {
+        camAnim = { pos: DEFAULT_CAM.clone(), target: DEFAULT_TARGET.clone() };
+        controls.autoRotate = true;
+        return;
+      }
+      const targets = nodeIds.map((id) => meshById.get(id)).filter(Boolean);
+      const center = new THREE.Vector3();
+      if (focusId && meshById.has(focusId)) {
+        center.copy(meshById.get(focusId).position);
+      } else if (targets.length) {
+        for (const m of targets) center.add(m.position);
+        center.divideScalar(targets.length);
+      }
+      const offset = new THREE.Vector3(75, 55, 115);
+      camAnim = { pos: center.clone().add(offset), target: center };
+      controls.autoRotate = false;
+    },
+  };
+}
+
+// ------------------------------------------------------------------ 2D fallback (no CDN / no WebGL)
+function initFallbackView(container, layout) {
+  const canvas = document.createElement("canvas");
+  container.append(canvas);
+  const ctx = canvas.getContext("2d");
+  let mode = state.mode, angle = 0, pointer = null;
+  canvas.addEventListener("pointermove", (ev) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer = { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+  });
+  canvas.addEventListener("pointerleave", () => { pointer = null; });
+  function frame() {
+    const w = container.clientWidth || 800, h = container.clientHeight || 560;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    ctx.fillStyle = "#0b1020";
+    ctx.fillRect(0, 0, w, h);
+    angle += 0.003;
+    const cos = Math.cos(angle), sin = Math.sin(angle), scale = Math.min(w, h) / 330;
+    const proj = layout.nodes.map((n) => {
+      const x = n.x * cos - n.z * sin, z = n.x * sin + n.z * cos;
+      const p = 420 / (420 + z);
+      return { x: w / 2 + x * scale * p, y: h / 2 + n.y * scale * p, p };
+    });
+    const hasSpot = state.spotlightSet.size > 0;
+    for (const l of layout.links) {
+      if (!linkVisible(l, mode)) continue;
+      const a = layout.nodes[l.s], b = layout.nodes[l.t];
+      const both = state.spotlightSet.has(a.id) && state.spotlightSet.has(b.id);
+      ctx.strokeStyle = both ? "#34d399"
+        : (hasSpot ? "rgba(65,80,122,.15)"
+          : (l.kind === "pattern_match" ? "rgba(167,139,250,.8)" : "rgba(65,80,122,.6)"));
+      ctx.lineWidth = both ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(proj[l.s].x, proj[l.s].y); ctx.lineTo(proj[l.t].x, proj[l.t].y); ctx.stroke();
+    }
+    let hoverIdx = -1, best = 12 * 12;
+    if (pointer) {
+      layout.nodes.forEach((n, i) => {
+        if (!nodeVisible(n, mode)) return;
+        const dx = proj[i].x - pointer.x, dy = proj[i].y - pointer.y;
+        if (dx * dx + dy * dy < best) { best = dx * dx + dy * dy; hoverIdx = i; }
+      });
+    }
+    layout.nodes.forEach((n, i) => {
+      if (!nodeVisible(n, mode)) return;
+      const spot = state.spotlightSet.has(n.id);
+      const r = (n.type === "ring" ? 9 : n.type === "campaign" ? 6 : n.type === "pattern" ? 7 : 3.5) *
+        proj[i].p * (spot ? 1.45 : 1);
+      ctx.globalAlpha = !hasSpot || spot ? 1.0 : 0.2;
+      ctx.fillStyle = hex(nodeColor(n, mode));
+      ctx.beginPath(); ctx.arc(proj[i].x, proj[i].y, r, 0, Math.PI * 2); ctx.fill();
+      const hub = n.type === "ring" || n.type === "campaign" || n.type === "pattern";
+      if ((hub && labelShown(n, false)) || spot || i === hoverIdx) {
+        ctx.fillStyle = "#e6ebf5"; ctx.font = "11px Segoe UI, sans-serif";
+        ctx.fillText(n.label, proj[i].x + r + 3, proj[i].y + 4);
+      }
+      ctx.globalAlpha = 1.0;
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return { kind: "2d", update(m) { mode = m; }, setLabels() {}, focusNodes() {} };
+}
+
+// ------------------------------------------------------------------ mode switching
+function setMode(mode) {
+  if (mode !== MODE_A && mode !== MODE_B) return;
+  state.mode = mode;
+  for (const b of document.querySelectorAll(".toggle button")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+  document.getElementById("graphHeading").textContent = "3D fraud graph - " + MODE_LABEL[mode];
+  if (state.bench) { renderCards(); renderCompare(); }
+  if (state.camps) renderCampaigns();
+  if (state.view) state.view.update(mode);
+}
+
+function setLabels(labels) {
+  if (labels !== "hover" && labels !== "all") return;
+  state.labels = labels;
+  const btn = document.getElementById("labelBtn");
+  btn.dataset.labels = labels;
+  btn.setAttribute("aria-pressed", String(labels === "all"));
+  btn.textContent = labels === "all" ? "Labels: All" : "Labels: Hover only";
+  if (state.view) state.view.setLabels();
+}
+
+function resetSpotlight() {
+  state.spotlightSet = new Set();
+  document.getElementById("spotlightBanner").style.display = "none";
+  if (state.view && state.view.focusNodes) state.view.focusNodes([], null);
+}
+
+// ------------------------------------------------------------------ boot
+async function boot() {
+  document.getElementById("btnA").addEventListener("click", () => setMode(MODE_A));
+  document.getElementById("btnB").addEventListener("click", () => setMode(MODE_B));
+  document.getElementById("labelBtn").addEventListener("click",
+    () => setLabels(state.labels === "all" ? "hover" : "all"));
+  document.getElementById("resetCamBtn").addEventListener("click", resetSpotlight);
+  document.getElementById("clearTraceBtn").addEventListener("click", resetSpotlight);
+  document.getElementById("verifyBtn").addEventListener("click", runAudit);
+  document.getElementById("tamperBtn").addEventListener("click", runTamperDemo);
+  document.getElementById("smokePill").addEventListener("click", openSmokeModal);
+  document.getElementById("smokeClose").addEventListener("click", closeSmokeModal);
+  document.getElementById("smokeModal").addEventListener("click", (ev) => {
+    if (ev.target.id === "smokeModal") closeSmokeModal();
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    if (ev.key === "Escape") closeSmokeModal();
+    if (ev.key === "a" || ev.key === "A") setMode(MODE_A);
+    if (ev.key === "b" || ev.key === "B") setMode(MODE_B);
+    if (ev.key === "l" || ev.key === "L") setLabels(state.labels === "all" ? "hover" : "all");
+    if (ev.key === "r" || ev.key === "R") resetSpotlight();
+    if (ev.key === "1") selectTraceCase("case_1");
+    if (ev.key === "2") selectTraceCase("case_2");
+    if (ev.key === "3") selectTraceCase("case_3");
+  });
+  renderLegend();
+
+  const badge = document.getElementById("health");
+  try {
+    const h = await getJSON("/api/health");
+    const live = h.benchmark_live_api_calls === null ? "n/a" : h.benchmark_live_api_calls;
+    badge.textContent = (h.status === "ok" ? "healthy" : h.status) + " | DRY_RUN=" + h.dry_run +
+      " | live API calls: " + live + " | dataset " + short(h.dataset_sha256);
+    badge.className = "badge " + (h.status === "ok" && h.dry_run && live === 0 ? "ok" : "bad");
+  } catch (e) {
+    badge.textContent = "health check failed";
+    badge.className = "badge bad";
+  }
+
+  try {
+    const [bench, camps, traces, smoke] = await Promise.all([
+      getJSON("/api/benchmark"),
+      getJSON("/api/campaigns"),
+      getJSON("/api/traces").catch(() => null),
+      getJSON("/api/smoke-proof").catch(() => null),
+    ]);
+    state.bench = bench;
+    state.camps = camps;
+    state.traces = traces;
+    state.smoke = smoke;
+    renderSmokePill(smoke);
+    for (const c of camps.campaigns) state.outcomeById.set(c.campaign_id, c.outcomes);
+    const layout = layoutGraph(camps.graph);
+    const container = document.getElementById("graph");
+    state.view = await initThreeView(container, layout);
+    if (!state.view) {
+      document.getElementById("graphNotice").textContent =
+        "Three.js could not be loaded from cdn.jsdelivr.net - showing 2D fallback projection.";
+      state.view = initFallbackView(container, layout);
+    }
+    setMode(state.mode);
+    renderTracePanel();
+  } catch (e) {
+    showError("Could not load benchmark data: " + e.message +
+      ". Run: python -m backend.app.benchmark.ab_runner, then reload.");
+  }
+  runAudit();
+}
+
+boot();
+</script>
+</body>
+</html>

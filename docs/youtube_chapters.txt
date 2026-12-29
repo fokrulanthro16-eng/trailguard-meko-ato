@@ -1,0 +1,7 @@
+00:00 Intro: The Siloed ATO Problem vs Meko Shared Memory
+00:33 Shared Memory Shift (18/18 Stopped, $311,604.84 Saved)
+01:00 Forensic Case 1: ATO-009 Cross-Channel Discovery
+01:20 Forensic Case 2: ATO-011 Step-1 Ring Interception
+01:42 Forensic Case 3: EVT-0147 Zero Hard-Negative FPs
+02:01 Tamper-Evident SHA-256 Audit & In-Memory Demo
+02:21 Live Meko Smoke Proof, Architecture & KPI Summary

@@ -1,0 +1,160 @@
+1
+00:00:00,280 --> 00:00:04,810
+Hi, I'm Fokrul Islam, Lead AI Systems and
+Infrastructure Architect,
+
+2
+00:00:05,060 --> 00:00:07,310
+and this is TrailGuard.
+
+3
+00:00:08,090 --> 00:00:11,000
+A zero-dependency cross-channel ATO
+defense engine built with Meko shared
+
+4
+00:00:11,000 --> 00:00:13,910
+memory.
+
+5
+00:00:13,910 --> 00:00:20,410
+On 2,000 cross-channel events, siloed
+detection loses over $212,000.
+
+6
+00:00:20,580 --> 00:00:24,860
+Give those exact same agents shared memory
+in Meko,
+
+7
+00:00:25,040 --> 00:00:28,570
+and TrailGuard stops 18 of 18 campaigns
+pre-takeover with $0 lost and 0 false
+
+8
+00:00:28,570 --> 00:00:32,100
+positives.
+
+9
+00:00:33,283 --> 00:00:37,921
+Same 2,000 events, zero cloud LLM
+guesswork.
+
+10
+00:00:37,871 --> 00:00:42,546
+TrailGuard links four channel agents
+through two Meko datapacks: raw signals
+
+11
+00:00:42,546 --> 00:00:47,221
+for cross-channel correlation, and
+confirmed patterns for collective defense.
+
+12
+00:00:47,221 --> 00:00:53,240
+Takeovers drop from twelve to zero,
+preventing $311,604.84, building 20
+
+13
+00:00:53,240 --> 00:00:59,258
+learned patterns, and cutting false
+positives from 40 to zero.
+
+14
+00:00:59,917 --> 00:01:04,379
+Press 1 for Case 1: ATO-009.
+
+15
+00:01:04,329 --> 00:01:09,588
+Subtle login, device, and support signals
+look harmless alone, but Meko links them
+
+16
+00:01:09,588 --> 00:01:14,846
+in raw signals, stops the attack
+pre-takeover saving $23,246.91, and
+
+17
+00:01:14,846 --> 00:01:20,104
+promotes the ring signature to confirmed
+patterns.
+
+18
+00:01:20,750 --> 00:01:26,800
+Press 2 for Case 2: ATO-011, part of Ring
+Beta SIM-Swap.
+
+19
+00:01:26,750 --> 00:01:31,538
+Using that shared pattern, TrailGuard
+blocks the repeat ring at Step 1, saving
+
+20
+00:01:31,538 --> 00:01:36,325
+$14,296.47.
+
+21
+00:01:36,325 --> 00:01:42,062
+Across the benchmark, Mode B delivers
+eight Step-1 repeat-ring interceptions.
+
+22
+00:01:42,717 --> 00:01:50,629
+Press 3 for Case 3: event EVT-0147, one of
+60 hard-negative benign cases.
+
+23
+00:01:50,579 --> 00:01:53,067
+Mode A falsely flags it.
+
+24
+00:01:53,067 --> 00:01:56,779
+Mode B checks cross-channel trust context
+in Meko and allows it cleanly, zero false
+
+25
+00:01:56,779 --> 00:02:00,492
+positives out of 60.
+
+26
+00:02:01,150 --> 00:02:05,975
+Every decision joins a SHA-256 SQLite
+audit chain, 94 verified receipts in Mode
+
+27
+00:02:05,975 --> 00:02:10,800
+B. Clicking Simulate Tamper Attack copies
+the ledger in memory, leaves disk
+
+28
+00:02:10,800 --> 00:02:15,625
+untouched, mutates event EVT-0953 at
+sequence 380, and instantly catches the
+
+29
+00:02:15,625 --> 00:02:20,450
+hash mismatch.
+
+30
+00:02:21,050 --> 00:02:25,862
+Built with pure Python 3.12 stdlib, zero
+runtime dependencies, DRY_RUN quota
+
+31
+00:02:25,862 --> 00:02:30,675
+guards, and 55 passing tests.
+
+32
+00:02:30,625 --> 00:02:35,600
+Our 8-of-10-call live smoke test confirmed
+all three Meko writes succeeded, though
+
+33
+00:02:35,600 --> 00:02:40,575
+immediate search returned zero rows during
+async indexing.
+
+34
+00:02:40,575 --> 00:02:44,962
+Shared memory turns isolated alerts into
+collective immunity.

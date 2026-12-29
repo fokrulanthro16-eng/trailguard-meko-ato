@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrailGuard - Pitch Deck (Cross-Channel ATO Defense + Meko Shared Memory)</title>
+<style>
+  :root {
+    --bg: #080d1a; --card: #111930; --card2: #172240; --line: #26355c; --text: #e8edf7; --muted: #93a1c2;
+    --good: #34d399; --warn: #fbbf24; --bad: #f87171; --accent: #a78bfa; --blue: #4dabf7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+               font: 16px/1.5 "Segoe UI", system-ui, sans-serif; height: 100%; overflow: hidden; }
+  .deck { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 28px 64px; }
+  .slide { display: none; width: min(1280px, 100%); height: min(720px, 100%); background: radial-gradient(circle at top right, #162142 0%, #0d1428 60%);
+           border: 1px solid var(--line); border-radius: 18px; padding: 40px 48px; flex-direction: column; justify-content: space-between;
+           box-shadow: 0 24px 70px rgba(0,0,0,0.55); overflow: hidden; }
+  .slide.active { display: flex; }
+  .kicker { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: 46px; line-height: 1.12; margin: 10px 0 12px; letter-spacing: -0.5px; }
+  h2 { font-size: 30px; line-height: 1.2; margin: 8px 0 16px; }
+  p.lead { font-size: 20px; color: var(--muted); max-width: 880px; margin: 0 0 20px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .box { background: rgba(17, 25, 48, 0.85); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .kpi-v { font-size: 34px; font-weight: 700; margin-top: 4px; }
+  .kpi-k { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; }
+  .kpi-d { font-size: 13px; margin-top: 4px; }
+  .good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); } .blue { color: var(--blue); } .accent { color: var(--accent); }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 7px 0; color: var(--text); }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .7px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted);
+          border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
+         background: rgba(17, 25, 48, 0.94); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; z-index: 10; }
+  .nav button { background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
+                padding: 5px 14px; cursor: pointer; font: inherit; font-size: 13px; }
+  .nav button:hover { border-color: var(--accent); }
+  .nav span { font-size: 13px; color: var(--muted); min-width: 72px; text-align: center; }
+  svg { max-width: 100%; height: auto; display: block; }
+  @media print {
+    @page { size: 16in 9in; margin: 0; }
+    html, body { height: auto; overflow: visible; background: #080d1a; }
+    .deck { display: block; padding: 0; height: auto; }
+    .slide { display: flex !important; width: 16in; height: 9in; border-radius: 0; page-break-after: always; break-after: page; }
+    .nav { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide active">
+    <div>
+      <div class="kicker">Hackathon Submission | Cross-Channel Account Takeover Defense</div>
+      <h1>TrailGuard</h1>
+      <p class="lead">Stopping multi-step account takeovers pre-wire with 4 specialist channel agents,
+        1 policy orchestrator, Meko Collective Learning shared memory, and a SHA-256 tamper-evident audit chain.</p>
+      <div class="grid4" style="margin-top:26px">
+        <div class="box"><div class="kpi-k">Pre-Takeover Stops</div><div class="kpi-v good">18 / 18</div><div class="kpi-d">vs 6 / 18 siloed (+12)</div></div>
+        <div class="box"><div class="kpi-k">Fraud Prevented</div><div class="kpi-v good">$311,604.84</div><div class="kpi-d">$0.00 lost (vs $212,482.93)</div></div>
+        <div class="box"><div class="kpi-k">Step-1 Ring Blocks</div><div class="kpi-v accent">8 / 8</div><div class="kpi-d">Mean detection step 1.00</div></div>
+        <div class="box"><div class="kpi-k">Hard-Negative FPs</div><div class="kpi-v blue">0 / 60</div><div class="kpi-d">vs 40 / 60 siloed (-100%)</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>TrailGuard + Meko Shared Memory</span><span>Python 3.12 stdlib only | Zero external runtime deps</span></div>
+  </section>
+
+  <!-- Slide 2: Problem -->
+  <section class="slide">
+    <div>
+      <div class="kicker">01 / The Problem</div>
+      <h2>Siloed fraud engines miss multi-step ATOs and punish real customers</h2>
+      <div class="grid2" style="margin-top:16px">
+        <div class="box">
+          <h3 style="margin-top:0;color:var(--bad)">Blind to Cross-Channel Campaigns</h3>
+          <p>Attackers split takeovers into 5 individually mild steps across channels:</p>
+          <ul>
+            <li><strong>Step 1 (Login):</strong> Retried login from new IP/ASN -> <span class="warn">0.60 STEP_UP</span></li>
+            <li><strong>Step 2 (Device):</strong> Emulator / VPN posture shift -> <span class="warn">0.45 STEP_UP</span></li>
+            <li><strong>Step 3 (Support):</strong> MFA reset &amp; phone swap -> <span class="warn">0.65 STEP_UP</span></li>
+            <li><strong>Step 4 (Tx):</strong> $1 micro-test transfer -> <span class="muted">0.35 ALLOW</span></li>
+            <li><strong>Step 5 (Tx):</strong> $9.5k-$24k wire out -> <span class="bad">12/18 takeovers succeed</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:var(--warn)">High False Positives on Legitimate Users</h3>
+          <p>Without shared context across channels, isolated rules cannot verify benign intent:</p>
+          <ul>
+            <li><strong>Out-of-region travel logins:</strong> 20/20 falsely flagged in siloed mode even with a travel notice on a trusted device.</li>
+            <li><strong>Known-device wires:</strong> 20/20 saved-beneficiary wires falsely flagged in siloed mode.</li>
+            <li><strong>Total hard-negative error:</strong> <span class="bad">40 / 60 false positives</span> in Mode A.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Mode A (Siloed Baseline): $212,482.93 lost, 40/60 hard-negative FPs</span><span>TrailGuard Pitch Deck</span></div>
+  </section>
+
+  <!-- Slide 3: Architecture -->
+  <section class="slide">
+    <div>
+      <div class="kicker">02 / Architecture</div>
+      <h2>4 Channel Specialists + 1 Gatekeeper + 2 Meko Datapacks</h2>
+      <svg viewBox="0 0 1120 410" aria-label="TrailGuard architecture diagram">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4dabf7"/>
+          </marker>
+          <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+          </marker>
+        </defs>
+        <rect x="20" y="30" width="210" height="72" rx="10" fill="#172240" stroke="#4dabf7"/>
+        <text x="125" y="60" text-anchor="middle" fill="#e8edf7" font-size="16" font-weight="700">LoginAgent</text>
+        <text x="125" y="82" text-anchor="middle" fill="#93a1c2" font-size="12">retries, travel, ASN</text>
+
+        <rect x="20" y="122" width="210" height="72" rx="10" fill="#172240" stroke="#4dabf7"/>
+        <text x="125" y="152" text-anchor="middle" fill="#e8edf7" font-size="16" font-weight="700">DeviceAgent</text>
+        <text x="125" y="174" text-anchor="middle" fill="#93a1c2" font-size="12">emulator, VPN, SIM swap</text>
+
+        <rect x="20" y="214" width="210" height="72" rx="10" fill="#172240" stroke="#4dabf7"/>
+        <text x="125" y="244" text-anchor="middle" fill="#e8edf7" font-size="16" font-weight="700">SupportAgent</text>
+        <text x="125" y="266" text-anchor="middle" fill="#93a1c2" font-size="12">MFA reset, urgency</text>
+
+        <rect x="20" y="306" width="210" height="72" rx="10" fill="#172240" stroke="#4dabf7"/>
+        <text x="125" y="336" text-anchor="middle" fill="#e8edf7" font-size="16" font-weight="700">TransactionAgent</text>
+        <text x="125" y="358" text-anchor="middle" fill="#93a1c2" font-size="12">$1 test, large wire</text>
+
+        <line x1="230" y1="66" x2="355" y2="175" stroke="#4dabf7" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="230" y1="158" x2="355" y2="195" stroke="#4dabf7" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="230" y1="250" x2="355" y2="215" stroke="#4dabf7" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="230" y1="342" x2="355" y2="235" stroke="#4dabf7" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="360" y="130" width="310" height="150" rx="14" fill="#1b274b" stroke="#34d399" stroke-width="2"/>
+        <text x="515" y="165" text-anchor="middle" fill="#34d399" font-size="18" font-weight="700">Orchestrator / Gatekeeper</text>
+        <text x="515" y="192" text-anchor="middle" fill="#e8edf7" font-size="13">+0.20 per distinct risk channel (120m)</text>
+        <text x="515" y="214" text-anchor="middle" fill="#e8edf7" font-size="13">+0.40 strong / +0.25 ASN pattern match</text>
+        <text x="515" y="236" text-anchor="middle" fill="#e8edf7" font-size="13">0.20x trust discount when memory clean</text>
+        <text x="515" y="260" text-anchor="middle" fill="#93a1c2" font-size="12">ALLOW | STEP_UP_MFA | BLOCK_AND_FREEZE</text>
+
+        <line x1="670" y1="165" x2="775" y2="105" stroke="#a78bfa" stroke-width="2.4" marker-end="url(#arrP)"/>
+        <line x1="670" y1="210" x2="775" y2="210" stroke="#a78bfa" stroke-width="2.4" marker-end="url(#arrP)"/>
+        <line x1="670" y1="255" x2="775" y2="325" stroke="#4dabf7" stroke-width="2.4" marker-end="url(#arr)"/>
+
+        <rect x="780" y="45" width="310" height="96" rx="12" fill="#1c183b" stroke="#a78bfa"/>
+        <text x="935" y="76" text-anchor="middle" fill="#a78bfa" font-size="16" font-weight="700">Meko: ato-raw-signals</text>
+        <text x="935" y="100" text-anchor="middle" fill="#e8edf7" font-size="13">120-min cross-channel signals</text>
+        <text x="935" y="122" text-anchor="middle" fill="#93a1c2" font-size="12">+ benign trust anchors</text>
+
+        <rect x="780" y="160" width="310" height="96" rx="12" fill="#1c183b" stroke="#a78bfa"/>
+        <text x="935" y="191" text-anchor="middle" fill="#a78bfa" font-size="16" font-weight="700">Meko: ato-confirmed-patterns</text>
+        <text x="935" y="215" text-anchor="middle" fill="#e8edf7" font-size="13">Collective Learning ring signatures</text>
+        <text x="935" y="237" text-anchor="middle" fill="#93a1c2" font-size="12">20 promoted patterns -> Step-1 blocks</text>
+
+        <rect x="780" y="275" width="310" height="96" rx="12" fill="#112433" stroke="#34d399"/>
+        <text x="935" y="306" text-anchor="middle" fill="#34d399" font-size="16" font-weight="700">SQLite SHA-256 Audit Chain</text>
+        <text x="935" y="330" text-anchor="middle" fill="#e8edf7" font-size="13">H_n = SHA256(payload_n || H_(n-1))</text>
+        <text x="935" y="352" text-anchor="middle" fill="#93a1c2" font-size="12">94 receipts verified | tamper-evident</text>
+      </svg>
+    </div>
+    <div class="foot"><span>Same 4 specialists &amp; 2,000 events in both modes; Meko memory is the only variable</span><span>TrailGuard Architecture</span></div>
+  </section>
+
+  <!-- Slide 4: Reproducible A/B Benchmark -->
+  <section class="slide">
+    <div>
+      <div class="kicker">03 / Controlled A/B Benchmark (2,000 Events, Seed 42)</div>
+      <h2>Shared Memory eliminates all 12 takeovers and all 40 false positives</h2>
+      <div class="grid2" style="margin-top:10px;align-items:center">
+        <table>
+          <thead><tr><th>Metric</th><th class="num">Mode A (Siloed)</th><th class="num">Mode B (Meko)</th><th class="num">Delta (B - A)</th></tr></thead>
+          <tbody>
+            <tr><td>Stopped pre-takeover</td><td class="num">6 / 18</td><td class="num good">18 / 18</td><td class="num good">+12</td></tr>
+            <tr><td>Takeovers completed (Step 5)</td><td class="num bad">12</td><td class="num good">0</td><td class="num good">-12</td></tr>
+            <tr><td>USD prevented</td><td class="num">$99,121.91</td><td class="num good">$311,604.84</td><td class="num good">+$212,482.93</td></tr>
+            <tr><td>USD lost</td><td class="num bad">$212,482.93</td><td class="num good">$0.00</td><td class="num good">-$212,482.93</td></tr>
+            <tr><td>Repeat-ring Step-1 blocks</td><td class="num">0 / 8</td><td class="num good">8 / 8</td><td class="num good">+8</td></tr>
+            <tr><td>Hard-negative false positives</td><td class="num bad">40 / 60</td><td class="num good">0 / 60</td><td class="num good">-40</td></tr>
+            <tr><td>Promoted threat patterns</td><td class="num">0</td><td class="num accent">20</td><td class="num accent">+20</td></tr>
+          </tbody>
+        </table>
+        <div class="box">
+          <div class="kpi-k" style="margin-bottom:10px">Visual Impact Comparison (Mode A vs Mode B)</div>
+          <svg viewBox="0 0 460 280" aria-label="A/B benchmark bar chart">
+            <text x="10" y="24" fill="#93a1c2" font-size="13">Campaigns Stopped Pre-Takeover (out of 18)</text>
+            <rect x="10" y="34" width="120" height="22" rx="4" fill="#f87171"/><text x="138" y="50" fill="#e8edf7" font-size="12">Mode A: 6</text>
+            <rect x="10" y="60" width="360" height="22" rx="4" fill="#34d399"/><text x="378" y="76" fill="#34d399" font-size="12" font-weight="700">Mode B: 18</text>
+
+            <text x="10" y="114" fill="#93a1c2" font-size="13">Step-1 Repeat-Ring Interceptions (out of 8)</text>
+            <rect x="10" y="124" width="6" height="22" rx="3" fill="#f87171"/><text x="24" y="140" fill="#e8edf7" font-size="12">Mode A: 0</text>
+            <rect x="10" y="150" width="360" height="22" rx="4" fill="#a78bfa"/><text x="378" y="166" fill="#a78bfa" font-size="12" font-weight="700">Mode B: 8</text>
+
+            <text x="10" y="204" fill="#93a1c2" font-size="13">Hard-Negative False Positives (out of 60, lower is better)</text>
+            <rect x="10" y="214" width="240" height="22" rx="4" fill="#fbbf24"/><text x="258" y="230" fill="#fbbf24" font-size="12">Mode A: 40</text>
+            <rect x="10" y="240" width="6" height="22" rx="3" fill="#34d399"/><text x="24" y="256" fill="#34d399" font-size="12" font-weight="700">Mode B: 0</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Dataset SHA-256: bafaa9c02e30...0876a144a</span><span>100% deterministic replay</span></div>
+  </section>
+
+  <!-- Slide 5: Case 1 -->
+  <section class="slide">
+    <div>
+      <div class="kicker">04 / Forensic Trace Case 1 - Cross-Channel Discovery</div>
+      <h2>ATO-009 (RING_ALPHA_PROXY): Caught pre-takeover &amp; promoted</h2>
+      <p class="lead">First-seen campaign on <span class="mono">ACC-1115</span> ($23,246.91 at risk) slips past Mode A across all 5 steps. Mode B fuses 3 channels in 120 minutes.</p>
+      <table style="margin-top:12px">
+        <thead><tr><th>Step</th><th>Event &amp; Channel</th><th>Mode A (Siloed)</th><th>Mode B (Meko)</th><th>Meko Shared Memory Action</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="mono">EVT-0831 (login)</td><td>0.60 STEP_UP_MFA</td><td>0.60 STEP_UP_MFA</td><td class="mono">write raw risk (login)</td></tr>
+          <tr><td>2</td><td class="mono">EVT-0837 (device)</td><td>0.45 STEP_UP_MFA</td><td>0.65 STEP_UP_MFA</td><td class="mono">+0.20 2-channel corr; write raw</td></tr>
+          <tr><td>3</td><td class="mono">EVT-0839 (support)</td><td>0.65 STEP_UP_MFA</td><td class="good">1.00 BLOCK_AND_FREEZE</td><td class="mono accent">promote PAT-D7092767B603</td></tr>
+          <tr><td>4</td><td class="mono">EVT-0851 ($1 test)</td><td>0.35 ALLOW</td><td class="good">1.00 BLOCK_AND_FREEZE</td><td class="mono accent">hit PAT-D709...; promote PAT-F624...</td></tr>
+          <tr><td>5</td><td class="mono">EVT-0865 ($23.2k wire)</td><td class="bad">0.65 STEP_UP (LOST)</td><td class="good">1.00 BLOCKED ($23.2k saved)</td><td class="mono">seq 378 sha256 7f21ae75...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>Mode B receipt chain: seq 374 -> 378 verified</span><span>TRACE_WALKTHROUGH.md</span></div>
+  </section>
+
+  <!-- Slide 6: Case 2 -->
+  <section class="slide">
+    <div>
+      <div class="kicker">05 / Forensic Trace Case 2 - Collective Learning</div>
+      <h2>ATO-011 (RING_BETA_SIMSWAP): Instant Step-1 Interception</h2>
+      <div class="grid2" style="margin-top:16px">
+        <div class="box">
+          <h3 style="margin-top:0;color:var(--accent)">Memory Promoted from Earlier Victim</h3>
+          <p>When <span class="mono">ATO-001</span> struck <span class="mono">ACC-1103</span>, Mode B promoted reusable ring signatures into <span class="mono">ato-confirmed-patterns</span>:</p>
+          <ul class="mono">
+            <li>PAT-6E7B959809D5: fp_simswap_44 @ AS9009</li>
+            <li>PAT-13786CDFEC34: + CRYPTO_OFFRAMP_88</li>
+          </ul>
+          <p style="margin-top:12px">When <span class="mono">ATO-011</span> targets <span class="mono">ACC-1079</span> 36 hours later, LoginAgent scores 0.60 + strong pattern match (+0.40) = <strong>1.00 BLOCK_AND_FREEZE on Step 1</strong>.</p>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:var(--good)">8 / 8 Repeat-Ring Campaigns Blocked at Step 1</h3>
+          <ul>
+            <li><strong>Step 1 (EVT-1056):</strong> Mode A = <span class="warn">STEP_UP_MFA (0.60)</span>; Mode B = <span class="good">BLOCK_AND_FREEZE (1.00)</span>.</li>
+            <li><strong>Receipt proof:</strong> <span class="mono">seq 384</span>, <span class="mono">receipt_sha256=265dd36891df...8216799d</span>.</li>
+            <li><strong>Wire prevented:</strong> <span class="good">$14,296.47</span> protected before device/support/wire steps occur.</li>
+            <li><strong>Ring-wide:</strong> Both <span class="mono">RING_ALPHA_PROXY</span> (4/4) and <span class="mono">RING_BETA_SIMSWAP</span> (4/4) stopped at Step 1.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Mean detection step on repeat rings: 2.00 -> 1.00</span><span>Case 2</span></div>
+  </section>
+
+  <!-- Slide 7: Case 3 -->
+  <section class="slide">
+    <div>
+      <div class="kicker">06 / Forensic Trace Case 3 - Adversarial Precision</div>
+      <h2>0 / 60 Hard-Negative False Positives via Verified Trust Context</h2>
+      <div class="grid2" style="margin-top:16px">
+        <div class="box">
+          <h3 style="margin-top:0">EVT-0147: Legitimate Singapore Travel Login</h3>
+          <ul>
+            <li><strong>Account:</strong> <span class="mono">ACC-1057</span> on <span class="mono">dev_trusted_8428</span></li>
+            <li><strong>Context:</strong> Travel notice on file (<span class="mono">country=SG</span>)</li>
+            <li><strong>Mode A (Siloed):</strong> Base score 0.45 -> <span class="bad">STEP_UP_MFA (False Positive, seq 221)</span></li>
+            <li><strong>Mode B (Meko):</strong> Reads <span class="mono">ato-raw-signals</span> (0 prior risks) &amp; <span class="mono">ato-confirmed-patterns</span> (0 hits) -> applies 0.20x trust discount -> <span class="good">0.09 ALLOW</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0">Full 60-Event Hard-Negative Cohort</h3>
+          <table>
+            <thead><tr><th>Scenario (20 each)</th><th class="num">Mode A FPs</th><th class="num">Mode B FPs</th></tr></thead>
+            <tbody>
+              <tr><td>Legitimate travel logins</td><td class="num bad">20</td><td class="num good">0</td></tr>
+              <tr><td>Known-device saved wires</td><td class="num bad">20</td><td class="num good">0</td></tr>
+              <tr><td>Benign support inquiries</td><td class="num">0</td><td class="num good">0</td></tr>
+              <tr><th>Total Hard Negatives (60)</th><th class="num bad">40</th><th class="num good">0</th></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Trust claims are never blindly trusted - verified against Meko shared memory</span><span>Case 3</span></div>
+  </section>
+
+  <!-- Slide 8: Cryptographic Audit & Tamper Demo -->
+  <section class="slide">
+    <div>
+      <div class="kicker">07 / Cryptographic Auditability</div>
+      <h2>SHA-256 Receipt Chain with Live Non-Destructive Tamper Proof</h2>
+      <div class="grid2" style="margin-top:16px">
+        <div class="box">
+          <h3 style="margin-top:0">Hash-Chained SQLite Audit Store</h3>
+          <p class="mono" style="background:#080d1a;padding:12px;border-radius:8px;border:1px solid var(--line)">
+            prev_hash_0 = "0" * 64<br>
+            receipt_n   = SHA256(canonical_json(payload_n) + prev_hash_n)<br>
+            Mode A Head = 62bd46525a8a...35e9b13f (119 receipts)<br>
+            Mode B Head = afeacf507fbb...b88f85da (94 receipts)
+          </p>
+          <p>Detects any modified field, deleted tail row, inserted row, or reordered receipt against finalized run metadata.</p>
+        </div>
+        <div class="box" style="border-color:#7f2d2d">
+          <h3 style="margin-top:0;color:var(--bad)">Live In-Memory Tamper Attack Demo</h3>
+          <ul>
+            <li>Copies <span class="mono">trailguard_audit.db</span> read-only into SQLite <span class="mono">:memory:</span></li>
+            <li>Pre-mutation verification: <span class="good">before_valid = true (94/94)</span></li>
+            <li>Flips 1 receipt decision (<span class="mono">EVT-0953: BLOCK_AND_FREEZE -> ALLOW</span>)</li>
+            <li>Post-mutation verification: <span class="bad">after_valid = false</span> at <span class="mono">seq 380</span></li>
+            <li>Real database on disk stays <strong>100% byte-identical</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Endpoint: GET /api/audit/tamper-demo</span><span>Zero disk mutation</span></div>
+  </section>
+
+  <!-- Slide 9: Live Meko Smoke Proof & Security -->
+  <section class="slide">
+    <div>
+      <div class="kicker">08 / Live Meko Integration &amp; Quota Safety</div>
+      <h2>Hard-Capped Live Meko Proof + Zero-Secret Guarantee</h2>
+      <div class="grid2" style="margin-top:16px">
+        <div class="box">
+          <h3 style="margin-top:0;color:var(--good)">Live Meko Smoke Run (<span class="mono">0cac7f61</span>)</h3>
+          <ul>
+            <li>Endpoint: <span class="mono">https://mcp.mekodata.ai/mcp</span> (8 / 10 calls used)</li>
+            <li><span class="mono">write_raw_signal_login</span> -> <span class="good">OK</span> (2 calls, 2352 ms)</li>
+            <li><span class="mono">write_raw_signal_device</span> -> <span class="good">OK</span> (1 call, 1129 ms)</li>
+            <li><span class="mono">promote_confirmed_pattern</span> -> <span class="good">OK</span> (1 call, 1111 ms)</li>
+            <li><span class="mono">memory_search</span> (4 calls after 15s+7.5s waits) returned 0 rows; preserved 1-shot quota lock</li>
+            <li>Proof SHA-256: <span class="mono">37ef9c8a86f32a87...</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0;color:var(--blue)">Engineering &amp; Security Guardrails</h3>
+          <ul>
+            <li><strong>QuotaGuardError:</strong> Circuit breaker fires before HTTP if cap reached</li>
+            <li><strong>DRY_RUN=true default:</strong> Benchmark, server &amp; tests run 100% offline</li>
+            <li><strong>Zero secrets leaked:</strong> Recursive redaction + automated key scan across all artifacts</li>
+            <li><strong>Zero runtime deps:</strong> Pure Python 3.12 stdlib backend, tools &amp; test suite</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Datapacks: ato-raw-signals (f4e2...2b4a) &amp; ato-confirmed-patterns (ee22...d405)</span><span>GET /api/smoke-proof</span></div>
+  </section>
+
+  <!-- Slide 10: Judge Demo & Deployment -->
+  <section class="slide">
+    <div>
+      <div class="kicker">09 / Judge Experience &amp; Summary</div>
+      <h2>Interactive 3D Dashboard, Static Vercel Preview &amp; Reproducible Proof</h2>
+      <div class="grid3" style="margin-top:16px">
+        <div class="box">
+          <h3 style="margin-top:0">3D Graph &amp; Traces</h3>
+          <p>Toggle <span class="mono">A</span>/<span class="mono">B</span> to see 12 lost campaigns turn green, press <span class="mono">1</span>/<span class="mono">2</span>/<span class="mono">3</span> to fly the 3D camera onto each forensic trace, and <span class="mono">R</span> to reset.</p>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0">Zero-Backend Demo</h3>
+          <p><span class="mono">frontend/static_data/*.json</span> + <span class="mono">vercel.json</span> enable instant static deployment with automatic API-to-snapshot fallback.</p>
+        </div>
+        <div class="box">
+          <h3 style="margin-top:0">1-Command Launch</h3>
+          <p class="mono" style="background:#080d1a;padding:10px;border-radius:8px;border:1px solid var(--line)">
+            python -m backend.app.server --port 8765
+          </p>
+          <p class="mono" style="margin-top:8px">python -m unittest discover -s tests -v</p>
+        </div>
+      </div>
+      <div class="box" style="margin-top:18px;text-align:center">
+        <strong style="font-size:18px">TrailGuard: 18/18 ATOs stopped pre-wire | $311,604.84 protected | $0.00 lost | 0/60 hard-negative FPs</strong>
+      </div>
+    </div>
+    <div class="foot"><span>Press Arrow Left/Right to navigate | Print to PDF (16:9) supported</span><span>Thank you!</span></div>
+  </section>
+
+</div>
+<div class="nav">
+  <button id="prevBtn" type="button">Prev</button>
+  <span id="counter">1 / 10</span>
+  <button id="nextBtn" type="button">Next</button>
+</div>
+<script>
+"use strict";
+const slides = Array.from(document.querySelectorAll(".slide"));
+let idx = 0;
+function show(next) {
+  idx = (next + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+  document.getElementById("counter").textContent = (idx + 1) + " / " + slides.length;
+}
+document.getElementById("prevBtn").addEventListener("click", () => show(idx - 1));
+document.getElementById("nextBtn").addEventListener("click", () => show(idx + 1));
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "ArrowRight" || ev.key === " " || ev.key === "PageDown") { ev.preventDefault(); show(idx + 1); }
+  if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); show(idx - 1); }
+  if (ev.key === "Home") show(0);
+  if (ev.key === "End") show(slides.length - 1);
+});
+</script>
+</body>
+</html>

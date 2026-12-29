@@ -1,0 +1,22 @@
+{
+  "actual_hash": "8f0a59f51b8427f3b3fe16134ec22bf1c5342594b48525b81d5f2ef52bec1ccc",
+  "after_valid": false,
+  "after_verified_before_failure": 47,
+  "before_message": "ok: 94 receipts verified",
+  "before_receipt_count": 94,
+  "before_valid": true,
+  "detection_message": "seq 380: receipt_sha256 mismatch (row modified)",
+  "disk_db_untouched": true,
+  "expected_hash": "d31bdd0561cffb2bd473257603763ffa700f0da8b0b563c37136034bb884ce88",
+  "in_memory_only": true,
+  "mode": "meko_shared_memory",
+  "original_value": "BLOCK_AND_FREEZE",
+  "run_id": "meko_shared_memory-bafaa9c02e30",
+  "tampered_account_id": "ACC-1057",
+  "tampered_campaign_id": "ATO-010",
+  "tampered_event_id": "EVT-0953",
+  "tampered_field": "decision",
+  "tampered_receipt_index": 48,
+  "tampered_seq": 380,
+  "tampered_value": "ALLOW"
+}

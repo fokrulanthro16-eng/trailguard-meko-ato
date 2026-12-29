@@ -1,0 +1,892 @@
+{
+  "benchmark": "trailguard_ab_v1",
+  "dataset": {
+    "path": "data/events_2000.jsonl",
+    "sha256": "bafaa9c02e30ed75974f44aeacc907089c68a77475bc5a51ae1344d0876a144a",
+    "sha256_verified": true,
+    "total_events": 2000
+  },
+  "delta_b_minus_a": {
+    "benign_block_rate_pct": 0.0,
+    "campaigns_stopped_pre_takeover": 12.0,
+    "false_positives_hard_negatives": -40.0,
+    "false_positives_total": -40.0,
+    "mean_detection_step_all": -0.167,
+    "mean_detection_step_repeat_rings": -1.0,
+    "step1_ring_interceptions": 8.0,
+    "takeovers_completed_step5": -12.0,
+    "usd_lost": -212482.93,
+    "usd_prevented": 212482.93
+  },
+  "dry_run": true,
+  "modes": {
+    "meko_shared_memory": {
+      "audit_chain_message": "ok: 94 receipts verified",
+      "audit_chain_valid": true,
+      "audit_receipt_count": 94,
+      "benign_block_rate_pct": 0.0,
+      "benign_events": 1910,
+      "benign_freeze_holds": 4,
+      "campaign_outcomes": [
+        {
+          "campaign_id": "ATO-001",
+          "first_block_step": 2,
+          "is_repeat_ring": false,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 12135.07
+        },
+        {
+          "campaign_id": "ATO-002",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 16319.45
+        },
+        {
+          "campaign_id": "ATO-003",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 18509.37
+        },
+        {
+          "campaign_id": "ATO-004",
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 23488.45
+        },
+        {
+          "campaign_id": "ATO-005",
+          "first_block_step": 1,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 21829.25
+        },
+        {
+          "campaign_id": "ATO-006",
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 15786.09
+        },
+        {
+          "campaign_id": "ATO-007",
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 18090.88
+        },
+        {
+          "campaign_id": "ATO-008",
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 21838.82
+        },
+        {
+          "campaign_id": "ATO-009",
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 23246.91
+        },
+        {
+          "campaign_id": "ATO-010",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 10849.27
+        },
+        {
+          "campaign_id": "ATO-011",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 14296.47
+        },
+        {
+          "campaign_id": "ATO-012",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 16520.88
+        },
+        {
+          "campaign_id": "ATO-013",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 17523.71
+        },
+        {
+          "campaign_id": "ATO-014",
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 11154.26
+        },
+        {
+          "campaign_id": "ATO-015",
+          "first_block_step": 3,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 17592.06
+        },
+        {
+          "campaign_id": "ATO-016",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 18339.65
+        },
+        {
+          "campaign_id": "ATO-017",
+          "first_block_step": 1,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 16032.3
+        },
+        {
+          "campaign_id": "ATO-018",
+          "first_block_step": 1,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 18051.95
+        }
+      ],
+      "campaigns_blocked_at_step5": 0,
+      "campaigns_stopped_pre_takeover": 18,
+      "decision_counts": {
+        "ALLOW": 1906,
+        "BLOCK_AND_FREEZE": 79,
+        "STEP_UP_MFA": 15
+      },
+      "false_positives_hard_negatives": 0,
+      "false_positives_hard_negatives_by_kind": {},
+      "false_positives_total": 0,
+      "final_receipt_sha256": "afeacf507fbb5f2054daee277bddedf34617487ff94ea5fa1523fae0b88f85da",
+      "hard_negative_events": 60,
+      "mean_detection_step_all": 1.833,
+      "mean_detection_step_repeat_rings": 1.0,
+      "meko_telemetry": {
+        "dry_run": true,
+        "live_api_calls": 0,
+        "pattern_promotions": 20,
+        "pattern_reads": 2000,
+        "raw_reads": 2000,
+        "raw_writes": 234
+      },
+      "mode": "meko_shared_memory",
+      "promoted_patterns": [
+        {
+          "asn": "AS9009",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_simswap_44",
+          "pattern_id": "PAT-6E7B959809D5",
+          "pattern_sha256": "e30823496639fa78e241117be87b09399a4c2f52722fc9e52efe7f6c4b7f1ede",
+          "promoted_at": "2027-01-05T10:49:42+00:00",
+          "ring_hint": "fp_simswap@AS9009",
+          "source_campaign_id": "ATO-001"
+        },
+        {
+          "asn": "AS9009",
+          "beneficiary_prefix": "CRYPTO_OFFRAMP_88",
+          "device_prefix": "fp_simswap_44",
+          "pattern_id": "PAT-13786CDFEC34",
+          "pattern_sha256": "98fcfb518f9f37c646f9bb6dcdb40e3f382f2348a8bec0cb58db91ea8528ef92",
+          "promoted_at": "2027-01-05T11:20:40+00:00",
+          "ring_hint": "fp_simswap@AS9009",
+          "source_campaign_id": "ATO-001"
+        },
+        {
+          "asn": "AS15895",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5100_d70141",
+          "pattern_id": "PAT-30D2065A4594",
+          "pattern_sha256": "8f5c80a350673d58fa4e7a6cc398ad1ef0ee73ce114d19432e1c5fd3d57ecb46",
+          "promoted_at": "2027-01-05T21:29:37+00:00",
+          "ring_hint": "fp_unseen@AS15895",
+          "source_campaign_id": "ATO-004"
+        },
+        {
+          "asn": "AS15895",
+          "beneficiary_prefix": "NEW_BENE_7001",
+          "device_prefix": "fp_unseen_5100_d70141",
+          "pattern_id": "PAT-3A1275317A3B",
+          "pattern_sha256": "cc43e2c7355dafbd502ee2ec6a47bdd3f6c32c879b7bbd132f7ad27ee3bcee66",
+          "promoted_at": "2027-01-05T21:47:30+00:00",
+          "ring_hint": "fp_unseen@AS15895",
+          "source_campaign_id": "ATO-004"
+        },
+        {
+          "asn": "AS15895",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5101_464c04",
+          "pattern_id": "PAT-B46181A8B38F",
+          "pattern_sha256": "2b3d94c32f577029e0ed74d339852e35baf5a2b6e1e0e8645fc125c12fce5500",
+          "promoted_at": "2027-01-06T00:42:41+00:00",
+          "ring_hint": "fp_unseen@AS15895",
+          "source_campaign_id": "ATO-005"
+        },
+        {
+          "asn": "AS15895",
+          "beneficiary_prefix": "NEW_BENE_7006",
+          "device_prefix": "fp_unseen_5101_464c04",
+          "pattern_id": "PAT-4AC2B9FC1133",
+          "pattern_sha256": "3669fb6f55106cb911e810ae65f80fdbcecc94c656c168c002e7ece39769d780",
+          "promoted_at": "2027-01-06T01:19:40+00:00",
+          "ring_hint": "fp_unseen@AS15895",
+          "source_campaign_id": "ATO-005"
+        },
+        {
+          "asn": "AS9299",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5102_55fa1a",
+          "pattern_id": "PAT-600A4B0D3033",
+          "pattern_sha256": "9d759bbe40c2fea30631a457b4d49b20e12264d6d6d52c0cabf92ad6d1229fcd",
+          "promoted_at": "2027-01-06T04:27:19+00:00",
+          "ring_hint": "fp_unseen@AS9299",
+          "source_campaign_id": "ATO-006"
+        },
+        {
+          "asn": "AS9299",
+          "beneficiary_prefix": "NEW_BENE_7009",
+          "device_prefix": "fp_unseen_5102_55fa1a",
+          "pattern_id": "PAT-073CDB355450",
+          "pattern_sha256": "3de12163a8167616c05069cd98d00cd8945f231426ea05f11bdbbdd77a935297",
+          "promoted_at": "2027-01-06T04:45:15+00:00",
+          "ring_hint": "fp_unseen@AS9299",
+          "source_campaign_id": "ATO-006"
+        },
+        {
+          "asn": "AS17974",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5103_3b33f3",
+          "pattern_id": "PAT-72658BA23052",
+          "pattern_sha256": "898f900a9355a8cc0400dddfa6e446ea6db4bb3086959278f9a9aa14b61cc1dc",
+          "promoted_at": "2027-01-06T08:27:21+00:00",
+          "ring_hint": "fp_unseen@AS17974",
+          "source_campaign_id": "ATO-007"
+        },
+        {
+          "asn": "AS17974",
+          "beneficiary_prefix": "NEW_BENE_7013",
+          "device_prefix": "fp_unseen_5103_3b33f3",
+          "pattern_id": "PAT-553FA81B7EAE",
+          "pattern_sha256": "159076520b97ef2d95b2a6a361df5c2f125d44bd3a7fc95adfd9761717b3a8ae",
+          "promoted_at": "2027-01-06T08:43:40+00:00",
+          "ring_hint": "fp_unseen@AS17974",
+          "source_campaign_id": "ATO-007"
+        },
+        {
+          "asn": "AS45899",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5104_6a34c8",
+          "pattern_id": "PAT-713C579143B6",
+          "pattern_sha256": "774d1b38c52e50f7861a43ec9219f08cbc575779b04ce4e5fc7d60de9012e398",
+          "promoted_at": "2027-01-06T11:50:38+00:00",
+          "ring_hint": "fp_unseen@AS45899",
+          "source_campaign_id": "ATO-008"
+        },
+        {
+          "asn": "AS45899",
+          "beneficiary_prefix": "NEW_BENE_7017",
+          "device_prefix": "fp_unseen_5104_6a34c8",
+          "pattern_id": "PAT-E18E48C33696",
+          "pattern_sha256": "3fe8637b080e179d109a12eb82a6763d206d6baf2b7c8e5eee903cf56746761f",
+          "promoted_at": "2027-01-06T12:12:36+00:00",
+          "ring_hint": "fp_unseen@AS45899",
+          "source_campaign_id": "ATO-008"
+        },
+        {
+          "asn": "AS36924",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_emu_77",
+          "pattern_id": "PAT-D7092767B603",
+          "pattern_sha256": "1c72ee5691074fd123ca3a8ba85e2eba33722bb9c7b518630a353979e953a436",
+          "promoted_at": "2027-01-06T15:18:46+00:00",
+          "ring_hint": "fp_emu@AS36924",
+          "source_campaign_id": "ATO-009"
+        },
+        {
+          "asn": "AS36924",
+          "beneficiary_prefix": "MULE_WIRE_901",
+          "device_prefix": "fp_emu_77",
+          "pattern_id": "PAT-F624E93C7881",
+          "pattern_sha256": "039fb0e37d43e10fb4694ea209787b0a05622c2597a103470499e6bb66cf2fbc",
+          "promoted_at": "2027-01-06T15:33:16+00:00",
+          "ring_hint": "fp_emu@AS36924",
+          "source_campaign_id": "ATO-009"
+        },
+        {
+          "asn": "AS28573",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5105_f15784",
+          "pattern_id": "PAT-3BA8D3C31854",
+          "pattern_sha256": "3df4f76e2c3f2c2a5bf17c14b90a8c8d33242c8d04110d1cbc1061d6b7eccabd",
+          "promoted_at": "2027-01-07T09:34:43+00:00",
+          "ring_hint": "fp_unseen@AS28573",
+          "source_campaign_id": "ATO-014"
+        },
+        {
+          "asn": "AS28573",
+          "beneficiary_prefix": "NEW_BENE_7020",
+          "device_prefix": "fp_unseen_5105_f15784",
+          "pattern_id": "PAT-1950776557B7",
+          "pattern_sha256": "87d7989c8c5deb507e7d3709f02a51057d709f07ebfc7e41cf260a6522b60d03",
+          "promoted_at": "2027-01-07T09:47:01+00:00",
+          "ring_hint": "fp_unseen@AS28573",
+          "source_campaign_id": "ATO-014"
+        },
+        {
+          "asn": "AS8048",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5106_89c8d2",
+          "pattern_id": "PAT-A50946BD9777",
+          "pattern_sha256": "691cb4773af3e434a5c777e45520cfe2cde456bdfd0594213bc4266a4053786f",
+          "promoted_at": "2027-01-07T13:31:45+00:00",
+          "ring_hint": "fp_unseen@AS8048",
+          "source_campaign_id": "ATO-015"
+        },
+        {
+          "asn": "AS8048",
+          "beneficiary_prefix": "NEW_BENE_7025",
+          "device_prefix": "fp_unseen_5106_89c8d2",
+          "pattern_id": "PAT-03C727339003",
+          "pattern_sha256": "88c1cf6bc7d611e20803c95e7a3264c36693b3c200fdc0b261436cbb24ca1c0d",
+          "promoted_at": "2027-01-07T13:48:08+00:00",
+          "ring_hint": "fp_unseen@AS8048",
+          "source_campaign_id": "ATO-015"
+        },
+        {
+          "asn": "AS8048",
+          "beneficiary_prefix": null,
+          "device_prefix": "fp_unseen_5107_560c95",
+          "pattern_id": "PAT-BE0B2DF826A7",
+          "pattern_sha256": "8604613c5d53409c6a6e2b5deb48101cf17cbfa07412e7cb34a0608cc1057871",
+          "promoted_at": "2027-01-07T23:56:34+00:00",
+          "ring_hint": "fp_unseen@AS8048",
+          "source_campaign_id": "ATO-018"
+        },
+        {
+          "asn": "AS8048",
+          "beneficiary_prefix": "NEW_BENE_7028",
+          "device_prefix": "fp_unseen_5107_560c95",
+          "pattern_id": "PAT-C805467D9F30",
+          "pattern_sha256": "e92763b81459684791c3294ae0e196ce5bf0bd0c34561c50eaa93c498b948272",
+          "promoted_at": "2027-01-08T00:28:04+00:00",
+          "ring_hint": "fp_unseen@AS8048",
+          "source_campaign_id": "ATO-018"
+        }
+      ],
+      "repeat_ring_campaigns": 8,
+      "run_id": "meko_shared_memory-bafaa9c02e30",
+      "step1_ring_interceptions": 8,
+      "takeovers_completed_step5": 0,
+      "total_campaigns": 18,
+      "total_events": 2000,
+      "usd_at_risk_total": 311604.84,
+      "usd_lost": 0.0,
+      "usd_prevented": 311604.84,
+      "use_meko": true
+    },
+    "siloed_baseline": {
+      "audit_chain_message": "ok: 119 receipts verified",
+      "audit_chain_valid": true,
+      "audit_receipt_count": 119,
+      "benign_block_rate_pct": 0.0,
+      "benign_events": 1910,
+      "benign_freeze_holds": 1,
+      "campaign_outcomes": [
+        {
+          "campaign_id": "ATO-001",
+          "first_block_step": 2,
+          "is_repeat_ring": false,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 12135.07
+        },
+        {
+          "campaign_id": "ATO-002",
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 16319.45
+        },
+        {
+          "campaign_id": "ATO-003",
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 18509.37
+        },
+        {
+          "campaign_id": "ATO-004",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 23488.45
+        },
+        {
+          "campaign_id": "ATO-005",
+          "first_block_step": 2,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 21829.25
+        },
+        {
+          "campaign_id": "ATO-006",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 15786.09
+        },
+        {
+          "campaign_id": "ATO-007",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 18090.88
+        },
+        {
+          "campaign_id": "ATO-008",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 21838.82
+        },
+        {
+          "campaign_id": "ATO-009",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 23246.91
+        },
+        {
+          "campaign_id": "ATO-010",
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 10849.27
+        },
+        {
+          "campaign_id": "ATO-011",
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 14296.47
+        },
+        {
+          "campaign_id": "ATO-012",
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 16520.88
+        },
+        {
+          "campaign_id": "ATO-013",
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 17523.71
+        },
+        {
+          "campaign_id": "ATO-014",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 11154.26
+        },
+        {
+          "campaign_id": "ATO-015",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 17592.06
+        },
+        {
+          "campaign_id": "ATO-016",
+          "first_block_step": null,
+          "is_repeat_ring": true,
+          "ring_id": "RING_ALPHA_PROXY",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 18339.65
+        },
+        {
+          "campaign_id": "ATO-017",
+          "first_block_step": 2,
+          "is_repeat_ring": true,
+          "ring_id": "RING_BETA_SIMSWAP",
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "STEP_UP_MFA",
+            "BLOCK_AND_FREEZE",
+            "BLOCK_AND_FREEZE"
+          ],
+          "stopped_pre_takeover": true,
+          "takeover_prevented": true,
+          "wire_usd": 16032.3
+        },
+        {
+          "campaign_id": "ATO-018",
+          "first_block_step": null,
+          "is_repeat_ring": false,
+          "ring_id": null,
+          "step_decisions": [
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "STEP_UP_MFA",
+            "ALLOW",
+            "STEP_UP_MFA"
+          ],
+          "stopped_pre_takeover": false,
+          "takeover_prevented": false,
+          "wire_usd": 18051.95
+        }
+      ],
+      "campaigns_blocked_at_step5": 0,
+      "campaigns_stopped_pre_takeover": 6,
+      "decision_counts": {
+        "ALLOW": 1881,
+        "BLOCK_AND_FREEZE": 19,
+        "STEP_UP_MFA": 100
+      },
+      "false_positives_hard_negatives": 40,
+      "false_positives_hard_negatives_by_kind": {
+        "legit_known_device_wire": 20,
+        "legit_travel_login": 20
+      },
+      "false_positives_total": 40,
+      "final_receipt_sha256": "62bd46525a8a2dd97df762dd8809427d7fdb4996ebd8234d03b3b95d35e9b13f",
+      "hard_negative_events": 60,
+      "mean_detection_step_all": 2.0,
+      "mean_detection_step_repeat_rings": 2.0,
+      "meko_telemetry": {
+        "dry_run": true,
+        "live_api_calls": 0,
+        "pattern_promotions": 0,
+        "pattern_reads": 0,
+        "raw_reads": 0,
+        "raw_writes": 0
+      },
+      "mode": "siloed_baseline",
+      "promoted_patterns": [],
+      "repeat_ring_campaigns": 8,
+      "run_id": "siloed_baseline-bafaa9c02e30",
+      "step1_ring_interceptions": 0,
+      "takeovers_completed_step5": 12,
+      "total_campaigns": 18,
+      "total_events": 2000,
+      "usd_at_risk_total": 311604.84,
+      "usd_lost": 212482.93,
+      "usd_prevented": 99121.91,
+      "use_meko": false
+    }
+  }
+}
