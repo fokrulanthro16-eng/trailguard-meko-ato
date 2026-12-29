@@ -77,3 +77,6 @@ Upload these verified local assets directly to HackerEarth:
 - **Gallery Screenshot 5 (Redacted Live Meko Smoke Proof):** `docs/screenshots/05_ab_benchmark_proof.png` (`1920x1080`)
 - **Pitch Deck PDF Attachment:** `docs/pitch_deck.pdf` (10 slides, 16:9)
 - **Local Final Master Video (if needed alongside YouTube):** `docs/trailguard_demo_final_1080p.mp4` (2m 49s, 1080p30)
+
+
+**Live Demo:** https://trailguard-meko-ato.vercel.app/

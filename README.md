@@ -163,3 +163,6 @@ vercel --prod
 * `QuotaGuardError` circuit breaker enforces `max_live_calls` before any HTTP call.
 * Non-destructive tamper demo (`/api/audit/tamper-demo`) uses SQLite `?mode=ro` backup into `:memory:`.
 * Automated Phase 5 test suite enforces zero secret leaks across all generated files.
+
+
+**Live Demo:** https://trailguard-meko-ato.vercel.app/
